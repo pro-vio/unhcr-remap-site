@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap proces Delphi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10131f,#eef1fb);--soft:light-dark(#4b5168,#aab2cf);--pale:light-dark(#eef2ff,#141a30);--line:light-dark(#c9d2f3,#2b3558);--blue:#1240e0;--mark:light-dark(#1240e0,#9db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(25px,3.4vw,34px)}h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:68ch}a{color:var(--mark)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:22px}
+.top{background:var(--blue);color:#fff}.top p{font-size:18px}.top{padding-bottom:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tabs button{font:600 18px "Space Grotesk",Inter,sans-serif;color:#fff;background:#ffffff26;border:0;padding:13px 22px;cursor:pointer}.tabs button:hover{background:#ffffff40}.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}.tabs button:focus-visible{outline:3px solid #fff;outline-offset:-5px}[hidden]{display:none!important}
+.pale{background:var(--pale)}
+.road{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.road li{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1.3fr));gap:8px 28px;padding:20px max(5vw,16px,calc(50% - 620px));border-bottom:1px solid var(--line)}
+.road .run{background:var(--blue);color:#fff;border-color:#fff5}
+.road b,.tag{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.road .run b{color:#dbe4ff}
+.road small{font-size:14px;display:block;margin-top:4px}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.qs>div{border-top:3px solid var(--mark);padding-top:12px;display:grid;gap:8px;align-content:start}
+h4{margin:0;font-size:16px;font-weight:600}.et{margin:28px 0 10px}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.dec>div{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:6px;align-content:start}
+.src{font-size:14px;color:var(--soft);padding-left:1.2em;margin:0;display:grid;gap:6px}
+@media(max-width:860px){.road li{grid-template-columns:repeat(2,minmax(0,1fr))}.road li>:first-child{grid-column:1/-1}.road li>:last-child{grid-column:1/-1}}
+@media(max-width:600px){.qs,.dec,.road li{grid-template-columns:minmax(0,1fr)}}
+.txt ol,.txt ul{margin:0;padding-left:1.4em;max-width:68ch;display:grid;gap:8px}.refs p{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+.l{display:contents}.langs{display:flex;gap:4px;justify-self:end}.langs button{font:600 16px "Space Grotesk",Inter,sans-serif;color:#fff;background:#ffffff26;border:0;padding:10px 14px;min-width:48px;cursor:pointer}.langs button:hover{background:#ffffff40}.langs button[aria-pressed=true]{background:#fff;color:var(--blue)}.langs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.txt table{border-collapse:collapse;max-width:1200px;width:100%}.txt th,.txt td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-bottom:1px solid var(--line);width:25%;overflow-wrap:break-word}.txt th{font-size:14px;color:var(--soft)}
+.txt table.ex th:first-child,.txt table.ex td:first-child{width:18%}.txt table.ex th,.txt table.ex td{width:82%}.txt blockquote{margin:0;padding-left:18px;border-left:3px solid var(--line);max-width:68ch;display:grid;gap:8px}
+@media(max-width:700px){.txt table.ex td,.txt table.ex td:first-child{width:auto}.txt thead{display:none}.txt table,.txt tbody,.txt tr,.txt td{display:block;width:auto}.txt tr{padding:14px 0;border-bottom:1px solid var(--line)}.txt td{border:0;padding:0 0 10px}.txt td::before{content:attr(data-l);display:block;font-size:14px;font-weight:700;color:var(--soft)}}
+.txt .t5 th,.txt .t5 td{width:20%}
+.txt table.mz th,.txt table.mz td{width:12%}.txt table.mz tr>:first-child{width:16%}.txt table.mz tr>:last-child{width:48%}.txt table.mz caption{caption-side:top;text-align:left;font-size:14px;color:var(--soft);padding-bottom:10px}
+@media(max-width:1000px){.txt .t5 thead{display:none}.txt .t5,.txt .t5 tbody,.txt .t5 tr,.txt .t5 td{display:block;width:auto}.txt .t5 tr{padding:14px 0;border-bottom:1px solid var(--line)}.txt .t5 td{border:0;padding:0 0 10px}.txt .t5 td::before{content:attr(data-l);display:block;font-size:14px;font-weight:700;color:var(--soft)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<div class="langs" role="group" aria-label="Limba / Language"><button id="l-ro" lang="ro" aria-label="Română">RO</button><button id="l-en" lang="en" aria-label="English">EN</button></div>
+<div class="l" id="h-ro" lang="ro">
+<h1>Roadmap pentru procesul Delphi</h1>
+<p>Echipa de proiect caută situații în recenzia de literatură și în mapping, le încadrează ca semnale slabe sau ca tendințe și generează chestionarul. Participanții răspund online, în două runde: întâi spun cu ce afirmații sunt de acord și adaugă ce lipsește, apoi răspund din nou, după ce văd dovezile și argumentele celorlalți. La final, echipa încadrează fiecare situație drept problematică emergentă sau tendință. Când dovezile nu ajung, sunt două cazuri. Dacă participanții din cel puțin un mediu sunt de acord că situația există, echipa numește cazul evidence gap (lacună de dovezi): situația este cunoscută, dar dovezile lipsesc. Altfel, situația rămâne încadrată ca semnal slab. Apoi echipa hotărăște ce recomandă.</p>
+<p>Tema: <span lang="en">emerging issues that need to be addressed.</span></p>
+</div>
+<div class="l" id="h-en" lang="en" hidden>
+<h1>Roadmap for the Delphi process</h1>
+<p>The project team looks for situations in the literature review and in the mapping, classifies them as weak signals or as trends and generates the questionnaire. Participants respond online, in two rounds: first they say which statements they agree with and add what is missing, then they respond again after seeing the evidence and the others’ arguments. At the end, the team classifies each situation as an emerging issue or a trend. When the evidence is not enough, there are two cases. If participants from at least one group agree that the situation exists, the team calls the case an evidence gap: the situation is known, but the evidence is missing. Otherwise, the situation remains classified as a weak signal. The team then decides what to recommend.</p>
+<p>Theme: emerging issues that need to be addressed.</p>
+</div>
+<div class="tabs" role="tablist" aria-label="Părțile paginii"><button role="tab" id="t-proces" aria-controls="proces">Procesul</button><button role="tab" id="t-concepte" aria-controls="concepte">Conceptele</button><button role="tab" id="t-inputuri" aria-controls="inputuri">Inputuri pentru Delphi</button><button role="tab" id="t-metodologie" aria-controls="metodologie">Metodologie&amp;Interpretare</button><button role="tab" id="t-referinte" aria-controls="referinte">Referințe</button></div>
+</div></header>
+
+<main>
+<div id="proces" role="tabpanel" aria-labelledby="t-proces">
+<section class="band"><div class="in">
+<h2>Etapele procesului Delphi</h2>
+<p>Procesul are trei părți: echipa pregătește afirmațiile, participanții răspund de două ori, iar echipa încadrează situațiile și hotărăște ce recomandă.</p>
+<p>Echipa caută situații în recenzie și în mapping. Le încadrează ca semnale slabe sau ca tendințe, după definițiile din tabul Inputuri pentru Delphi. Alege apoi care intră în chestionar și scrie câte o afirmație despre fiecare situație aleasă.</p>
+<p>În runda 1, participanții primesc afirmațiile fără dovezi. La fiecare afirmație răspund dacă, din ce știu ei, situația există, și spun ce argumente au. Nu le arătăm dovezile, fiindcă vrem să aflăm cine cunoaște situația din munca lui. La sfârșitul rundei, participanții adaugă situații pe care le-au văzut și care nu sunt printre afirmații. Le cerem asta din trei motive. Primul: afirmațiile vin numai din documentele pe care le-a citit echipa. Al doilea: documentele apar târziu. De când un expert vorbește prima dată despre o idee și până când ideea este publicată într-o revistă serioasă trec adesea între unu și șase ani (Molitor 1977, 10). Al treilea: de o problematică aflată la început știu puțini oameni, iar cei mai mulți experți consacrați nu știu de ea (Dator 2018, 8). Printre cei care știu pot fi participanți din panel.</p>
+<p>În runda 2, participanții văd dovezile și argumentele celorlalți și răspund din nou la aceeași întrebare. Astfel aflăm cine este de acord că situația există după ce a văzut dovezile. Avem nevoie de ambele răspunsuri, fiindcă experții nu știu la început de o problematică emergentă, iar când află de ea, de obicei o resping (Dator 2018, 8).</p>
+<p>La final, echipa încadrează fiecare situație drept problematică emergentă sau tendință. Ține seama de definiții, de ce arată datele și de răspunsurile din cele două runde (tabul Metodologie&amp;Interpretare). Apoi echipa hotărăște ce recomandă, după răspunsurile din runda 2.</p>
+</div></section>
+<ol class="road" id="road" aria-label="Etapele procesului"></ol>
+
+<section class="band pale"><div class="in">
+<h2>Decizii</h2>
+<p>Deciziile de mai jos nu sunt luate încă. Fiecare trebuie luată înainte de etapa la care este scrisă.</p>
+<div id="dec"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Cine participă</h2>
+<p>Participanții sunt persoane din cele patru medii descrise în tabul Conceptele: instituții publice, organizații internaționale, RLO (refugee-led organizations, organizații conduse de refugiați) și CLO (community-led organizations, organizații conduse de comunitate), mediul academic.</p>
+</div></section>
+</div>
+<div id="concepte" role="tabpanel" aria-labelledby="t-concepte">
+<section class="band"><div class="in txt">
+<h2>Emergența</h2>
+<p>Ceva se ridică și începe să se vadă. Aceasta este emergența. Când trebuie să acționăm imediat, vorbim despre urgență, în engleză <em>emergency</em>. Emergența nu cere o reacție la fel de apăsat ca urgența (Perlman 2015, 45).</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2>De ce „problematică emergentă”</h2>
+<p>În proiect, <em>issue</em> se traduce prin „problematică”. O problematică crește în trei etape, iar dacă desenăm creșterea, linia are forma literei S. Dator preia această curbă de la Molitor și numește etapele astfel (Dator 2018, 6):</p>
+<ol>
+<li>Apare și crește încet: <strong>problematică emergentă</strong> (<em>emerging issue</em>).</li>
+<li>Crește repede: <strong>tendință</strong> (<em>trend</em>).</li>
+<li>S-a maturizat: <strong>problemă sau oportunitate</strong> (<em>problem/opportunity</em>).</li>
+</ol>
+<figure style="margin:0;max-width:560px">
+<svg viewBox="0 0 400 282" width="100%" style="display:block;height:auto;font-family:inherit" role="img" aria-labelledby="scurba-t-ro scurba-d-ro">
+<title id="scurba-t-ro">Cum crește o problematică, în trei etape</title>
+<desc id="scurba-d-ro">Curbă în formă de S. Pe axa orizontală este timpul, pe cea verticală maturitatea problematicii. La început curba urcă încet: problematică emergentă. Apoi urcă repede: tendință. La final se așază pe un platou: problemă sau oportunitate.</desc>
+<defs><marker id="scurba-s-ro" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" style="fill:var(--soft)"/></marker></defs>
+<polyline points="30,10 30,206 394,206" marker-start="url(#scurba-s-ro)" marker-end="url(#scurba-s-ro)" style="fill:none;stroke:var(--soft);stroke-width:1.5"/>
+<path d="M31 196C88 194 122 186 150 162C187 130 226 82 268 58C294 43 338 39 384 38" style="fill:none;stroke:var(--ink);stroke-width:3"/>
+<text x="90" y="226" text-anchor="middle" style="fill:var(--mark);font-size:15px;font-weight:600">problematică<tspan x="90" dy="16">emergentă</tspan></text>
+<text x="90" y="259" text-anchor="middle" style="fill:var(--soft);font-size:14px">crește încet</text>
+<text x="209" y="226" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:600">tendință</text>
+<text x="209" y="243" text-anchor="middle" style="fill:var(--soft);font-size:14px">crește repede</text>
+<text x="331" y="226" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:600">problemă sau<tspan x="331" dy="16">oportunitate</tspan></text>
+<text x="331" y="259" text-anchor="middle" style="fill:var(--soft);font-size:14px">s-a maturizat</text>
+<text x="394" y="278" text-anchor="end" style="fill:var(--soft);font-size:14px">Timp</text>
+<text transform="translate(18 108) rotate(-90)" text-anchor="middle" style="fill:var(--soft);font-size:14px">Maturitatea problematicii</text>
+</svg>
+<figcaption style="font-size:14px;color:var(--soft);margin-top:10px">Curba în S a unei problematici. Forma de S: Molitor 1977, 6. Etapele: Dator 2018, 6, după Molitor. Axele: Lum 2015, citat în Dujardin 2021, 184. Curba este schematică: nu reprezintă date.</figcaption>
+</figure>
+<p>Aceeași stare de lucruri, odată ce s-a impus, poate fi o oportunitate pentru unii și o problemă pentru alții (Dujardin 2021, 180). Numele etapelor de pe curbă sunt ale lui Dator. Când încadrăm o situație ca tendință, folosim definiția din tabul Inputuri pentru Delphi: o mărime sau o schimbare care evoluează treptat, într-o direcție anume, pe o perioadă lungă de timp.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2>De ce contează problematicile emergente pentru politici</h2>
+<p>Dujardin scrie că problematicile emergente care contrazic starea de lucruri existentă poate nu ajung niciodată la maturitate, dar ar putea la fel de bine să crească și să urce pe curba în S: să devină tendințe și, poate, într-o zi, probleme sau oportunități (2021, 180). El descrie un proces ciclic, în care problematicile emergente urcă pe curbă, devin probleme sau oportunități și le înlocuiesc pe cele dinainte (2021, 183). Procesul nu trebuie văzut neapărat ca fluid și continuu: Dujardin îl apropie de „echilibrul punctat”, în care perioade lungi de stabilitate alternează cu schimbări rapide (2021, 184). Dator descrie același ciclu: după platoul de maturitate, problema sau oportunitatea poate să dispară cu totul sau să scadă, iar ciclul reîncepe la un moment dat (Dator 2018, 6).</p>
+<p>Mulți dintre cei care studiază viitorul încearcă să găsească ceea ce ar putea deveni mai târziu tendințe încă din prima etapă, ca problematici emergente, cât sunt slabe, neclare și fragile. Ei evaluează cum ar putea crește și dacă creșterea lor ar trebui încurajată, descurajată sau ignorată (Dator 2005, 205, citat în Hiltunen 2008, 23).</p>
+<p>Cei care decid se ocupă aproape numai de problemele și oportunitățile curente, deja mature (Dator 2018, 6). Tendințele și problematicile emergente se identifică pentru ca cei care decid să se poată ocupa de ele înainte să devină probleme sau oportunități pe deplin mature (Dator 2018, 6).</p>
+<p>La Dator, existența unei problematici emergente și, cu atât mai mult, evoluția ei sunt foarte nesigure. Tocmai de aceea ar trebui să conteze pentru cei care decid: scopul este identificarea a ceea ce poate deveni problemă sau oportunitate încă dinainte să devină tendință, cât este încă o problematică emergentă, nesigură, dar care ar putea fi încă modelată (Dator 2018, 7). Unele problematici emergente se dovedesc ridicole, dar altele devin extrem de importante. Dacă ar fi fost luate în serios când au fost identificate prima dată, cei care decid ar fi putut profita de ele sau ar fi putut încerca să le oprească în etapa de început, când erau nedezvoltate. Altfel, ajung să se ocupe de ele când sunt pe deplin dezvoltate, mature și puternice (Dator 2018, 8).</p>
+<p>Molitor scrie despre politicile publice. În general, trec cam zece ani până când în jurul unei problematici se adună destul interes și destulă presiune ca să forțeze guvernul să acționeze (Molitor 1977, 6). Organizațiile care înțeleg cum apar și cum se dezvoltă politicile publice ar trebui să poată prevedea schimbările și să răspundă la ele. Astfel, schimbarea poate fi primită cu perturbări minime (Molitor 1977, 5).</p>
+<p>La Mazri, semnalele slabe, când sunt detectate corect, comparate între ele și interpretate în contextul lor, pot da informații foarte valoroase despre riscurile și oportunitățile care pot apărea în viitor (2017, 2063). Cei care fac politici ar trebui să studieze cum își pot adapta strategiile la mai multe viitoruri posibile, fie ca să oprească riscul înainte să apară, fie ca să profite de oportunități (Mazri 2017, 2063).</p>
+<p>De aici deducem două lucruri pentru recomandările noastre. Primul: recomandarea depinde de cum am încadrat situația: la o situație încadrată ca problematică emergentă mai este timp, deci putem recomanda anticiparea, în înțelesul lui Molitor, descris mai jos. La o situație încadrată ca tendință, schimbarea este deja în curs, deci recomandarea privește răspunsul la ea. Al doilea: sunt două câștiguri posibile: se poate opri ce ar deveni problemă și se poate folosi ce ar deveni oportunitate.</p>
+<p>Autorii citați în această secțiune definesc anticiparea astfel. La Dujardin, după Inayatullah, a anticipa înseamnă a privi la posibilitățile și oportunitățile viitoare, pornind de la evoluțiile posibile ale problematicilor de azi (2021, 181). Mazri scrie despre abordări bazate pe anticipare, prin care mecanismele ce pot duce la surprize sunt detectate, prevenite sau folosite (2017, 2058). La Amanatidou et al., scanarea orizontului îi ajută pe cei care fac politici să anticipeze problematicile emergente mai bine și mai devreme (2012, 209). Molitor scrie despre priceperea de a anticipa schimbarea și de a se adapta la ea (1977, 5). La el, o abordare anticipativă a schimbărilor ar reduce sau ar evita costurile lor, ar permite pregătirea sau dezvoltarea din timp a unor produse sau proceduri alternative și ar permite folosirea mai chibzuită a resurselor (1977, 13). Noi vom opera cu înțelesul lui Molitor.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2>Cele trei forme ale emergenței</h2>
+<p>Emergența are trei forme. Mazri le descrie pentru riscuri, iar noi le folosim pentru problematici (Mazri 2017, 2059–60):</p>
+<ul>
+<li>Situația s-a schimbat, chiar dacă nimeni nu observă: <strong>forma ontologică</strong>.</li>
+<li>Există destule dovezi științifice ca schimbarea să fie recunoscută: <strong>forma epistemologică</strong>.</li>
+<li>Cei care decid recunosc oficial că trebuie să se ocupe de ea: <strong>forma societală</strong>.</li>
+</ul>
+<p>O problematică poate trece prin una dintre forme, prin două sau prin toate, iar ordinea nu este fixă (Mazri 2017, 2060).</p>
+<p>La Perlman, emergența înseamnă că ceva devine vizibil (2015, 45). La Mazri, forma ontologică poate rămâne ascunsă (2017, 2059). Le păstrăm pe amândouă, deci o situație se poate schimba înainte s-o vadă cineva.</p>
+<p>O problematică devine vizibilă treptat. La început o cunosc numai unul sau doi oameni, probabil marginali, iar cei mai mulți experți nu știu de ea (Dator 2018, 8). Când devine tendință, există deja date despre ea și o urmăresc unii experți (Dator 2018, 7–8). Când ajunge problemă sau oportunitate, o cunoaște toată lumea și se ocupă de ea instituțiile (Dator 2018, 8). Cele trei forme și curba în S au un punct comun: la amândoi autorii, „emergent” numește o etapă de început. La Mazri, riscurile emergente sunt riscuri aflate la începutul ciclului lor de viață, mai degrabă decât un tip aparte de risc (2017, 2059). La Dator, problematica emergentă este prima etapă a curbei (2018, 6). Mai departe, cele două se despart. Etapele curbei vin una după alta. Formele nu au o ordine fixă: forma societală nu urmează neapărat după celelalte două (Mazri 2017, 2060). De aceea nu așezăm formele pe curbă, ca etape. Mazri combină cele trei forme în patru stări prin care poate trece un risc până la emergența deplină. Le numește stări, nu pași, fiindcă pașii ar sugera o ordine liniară, pe care el o respinge (2017, 2060). Schema lui este în tabelul de mai jos.</p>
+<table class="mz">
+<caption>Stările prin care poate trece un risc în procesul de emergență. După Mazri 2017, 2061, tabelul II; trăsăturile sunt rezumate, iar traducerea ne aparține.</caption>
+<thead><tr><th scope="col">Starea</th><th scope="col">Forma ontologică</th><th scope="col">Forma epistemologică</th><th scope="col">Forma societală</th><th scope="col">Trăsături principale</th></tr></thead>
+<tbody>
+<tr><th scope="row">Riscuri ascunse</th><td>da</td><td></td><td></td><td>Combinațiile de activități și mize care au urmări negative s-au schimbat sau au apărut altele noi. Comunitatea științifică și cei care fac politici le-au dat foarte puțină atenție sau deloc.</td></tr>
+<tr><th scope="row">Controverse științifice</th><td>da</td><td>da</td><td></td><td>În comunitatea științifică există bănuieli despre riscuri noi sau subestimate, sprijinite pe studii care arată semne ale unor efecte negative ce cer confirmare. Cei care fac politici nu consideră necesare politici noi.</td></tr>
+<tr><th scope="row">Angajare societală</th><td>da</td><td></td><td>da</td><td>Cunoașterea nu a avansat, dar percepția riscurilor s-a schimbat. Toleranța la incertitudini vechi scade, iar aceasta cere acțiune politică.</td></tr>
+<tr><th scope="row">Risc pe deplin emers</th><td>da</td><td>da</td><td>da</td><td>Comunitatea științifică și cei care fac politici sunt de acord că este nevoie de politici noi sau de adaptarea celor existente.</td></tr>
+</tbody>
+</table>
+<p>O schimbare poate rămâne ascunsă din mai multe motive: cunoștințele științifice nu ne permit s-o vedem, oamenii și organizațiile nu îi recunosc sau nu îi interpretează corect semnalele, ori efectele ei nu au apărut sau nu au fost observate (Mazri 2017, 2059). Deducem că o problematică devine vizibilă când apar dovezi, când cineva îi recunoaște semnalele sau când i se văd efectele.</p>
+<p>Pentru forma societală ne putem uita la agenda formală a instituțiilor. În mapping și în recenzia proiectului am găsit mai multe documente relevante:</p>
+<ul style="margin-top:10px">
+<li>strategia națională privind imigrația, pentru 2021–2024;</li>
+<li>două rapoarte ale Guvernului României despre refugiații din Ucraina, din 2022 și din 2025;</li>
+<li>planurile regionale de răspuns pentru refugiați, coordonate de UNHCR, pentru 2022–2026;</li>
+<li>planurile operaționale ale Agenției Uniunii Europene pentru Azil (EUAA) pentru România, pentru 2023–2026.</li>
+</ul>
+<p>Când problemele sunt complexe, instituțiile publice pot colabora cu firme, cu organizații nonprofit și cu cetățeni. Forma aceasta de guvernare se numește New Public Governance (Krogh și Triantafillou 2024, 3041). Colaborarea poate însemna, de exemplu, o rețea de organizații, implicarea celor interesați sau decizii negociate (Krogh și Triantafillou 2024, 3042). Credem că o problematică poate fi tratată printr-o astfel de colaborare fără să apară într-o strategie națională. Nu știm ce alte forme de integrare, de tip New Public Governance, există pe agenda instituțională. Este o lacună pe care o putem explora în exercițiu. O formă de colaborare poate intra în exercițiu pe două căi: echipa formulează o afirmație dintr-o situație găsită în documente sau un participant o adaugă în runda 1. Răspunsurile arată numai cine este de acord că ea există. Că este pe agenda unei instituții se vede din documentele instituției.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2>Experții și problematicile emergente</h2>
+<p>Experții sunt o sursă bună pentru tendințele din domeniul lor. Despre o problematică aflată la început, cei mai mulți experți nu știu, iar când aud de ea, de obicei o resping. Dacă cei mai mulți oameni sunt de acord cu ea, problematica nu mai este emergentă: a devenit tendință, problemă sau oportunitate (Dator 2018, 8).</p>
+<p>Contează deci cine este în panel. Deosebim două feluri de panel:</p>
+<ul>
+<li><strong>Panel numai din experți.</strong> Participanții formează un grup omogen de experți. Așa a început Delphi: trata teme tehnice și căuta consensul între grupuri omogene de experți (Turoff 2002, 80). Din ce scrie Dator deducem două urmări, pe care el nu le discută. Un astfel de panel poate numi mai ales tendințe. Iar dacă experții sunt de acord asupra unei problematici, acordul lor nu arată că ea este emergentă.</li>
+<li><strong>Panel din medii diferite.</strong> Participanții cunosc aceeași temă din perspective diferite. Un studiu despre îngrijirea sănătății mintale a avut 11 paneluri, între care pacienți, îngrijitori, medici de familie și psihiatri. Acordul a fost mare în fiecare panel, dar panelurile au evaluat diferit aceiași indicatori (Campbell et al. 2004, 432). Deducem că un astfel de panel poate arăta și o problematică pe care o observă numai participanții dintr-un singur mediu.</li>
+</ul>
+<p><strong>Pentru problematicile emergente, panelul din medii diferite este probabil mai potrivit.</strong> La început, o astfel de problematică o cunosc numai unul sau doi oameni, probabil marginali, iar cei mai mulți experți nu știu de ea (Dator 2018, 8). Un panel din medii diferite poate include și oameni din afara cercului de experți, deci are mai multe șanse să afle de ea. Pentru tendințe, experții din domeniu sunt o sursă bună (Dator 2018, 8).</p>
+<p>Participanții vin din organizații pe care le-am încadrat în patru medii.</p>
+<p>Ne așteptăm ca participanții din fiecare mediu să aducă altfel de problematici:</p>
+<ul>
+<li><strong>RLO și CLO:</strong> ce trăiesc refugiații. De la acești participanți ne așteptăm cel mai mult să aflăm de o problematică pe care ceilalți încă nu o cunosc. La Molitor, cei afectați de o problemă apar devreme printre cei care susțin schimbarea, alături de inovatori și de câțiva experți (Molitor 1977, 8, 10).</li>
+<li><strong>Instituții publice:</strong> ce ajunge la serviciile lor și ce este deja pe agendă.</li>
+<li><strong>Organizații internaționale:</strong> ce văd în evaluările lor și în alte țări.</li>
+<li><strong>Mediul academic:</strong> ce arată cercetarea și unde lipsește.</li>
+</ul>
+<p>În exercițiu vedem cât se potrivesc răspunsurile cu așteptarea noastră.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2 id="acord">De la acord și dezacord în Delphi la recomandări</h2>
+<p>Panelul propus are participanți din patru medii: RLO și CLO, instituții publice, organizații internaționale, mediul academic. Participanții din fiecare mediu au altă perspectivă asupra refugiaților, a situației și a integrării lor, deci pot judeca altfel aceeași problematică. De aceea ne interesează și unde sunt de acord participanții din cele patru medii, și unde nu sunt.</p>
+<p>Policy Delphi, varianta de Delphi pentru politici publice, caută ambele lucruri: punctele de acord și punctele de dezacord (de Loë et al. 2016, 84). La Turoff, metoda caută cele mai puternice păreri opuse despre rezolvarea unei probleme de politici (Turoff 2002, 80). Noi nu cerem soluții. Comparăm părerile despre problematici.</p>
+<p>La Turoff, participanții votează pe patru scale, fiecare cu patru trepte (Turoff 2002, 86–87). Soluțiile le judecă după cât sunt de dorit și cât sunt de realizabile, iar argumentele, după importanță și încredere. Importanța înseamnă prioritate: „foarte important” este o prioritate de ordinul întâi, iar un punct „neimportant” ar trebui scos din discuție. Încrederea arată cât de sigur este participantul că un argument sau o premisă este adevărată. Are treptele „sigur”, „de încredere”, „riscant” și „nedemn de încredere”.</p>
+<p>Din aceste voturi, Turoff face o ierarhie. După runda a doua, soluțiile sunt reordonate după cât sunt de dorite, iar argumentele fiecărei soluții, după importanță, folosind votul mediu (Turoff 2002, 88).</p>
+<p>Propunem o analiză alternativă. Întrebăm participanții dacă, din ce știu ei, o situație există, și ce argumente au. Nu întrebăm cât de importantă este situația, deci rezultatele nu arată o ordine a priorităților.</p>
+<p>Forma ontologică poate rămâne ascunsă (Mazri 2017, 2059). De aceea, o situație poate exista chiar dacă niciun participant nu este de acord că există. Participanții din instituțiile publice ar urma să își spună în panel numai părerea, deci răspunsul lor nu este o recunoaștere oficială (Mazri 2017, 2060).</p>
+<p>Experții pot fi în dezacord fiindcă folosesc surse diferite sau fiindcă dovezile sunt nesigure (Kattirtzi și Winskel 2020, manuscris, 5).</p>
+<p>Păstrăm o regulă pentru proces:</p>
+<ul>
+<li><strong>Cerem fiecărui participant argumentele, și când participanții din toate mediile sunt de acord.</strong> Oamenii pot ajunge la concluzii asemănătoare din motive diferite (Tapio 2003, 98, citat în Kattirtzi și Winskel 2020, manuscris, 4).</li>
+</ul>
+</div></section>
+</div>
+<div id="inputuri" role="tabpanel" aria-labelledby="t-inputuri">
+<section class="band"><div class="in txt">
+<h2>Inputuri pentru Delphi</h2>
+<p>Raportul final completează recenzia și mappingul. Afirmațiile pe care le dăm participanților în runda 1 sunt formulate din aceste documente. Răspunsurile participanților arată cine este de acord că situația există și cu ce argumente. Ele nu dovedesc că situația există.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2>Semnale slabe și tendințe</h2>
+<h3>1. Ce sunt</h3>
+<p>Echipa citește recenzia și documentele din mapping și găsește în ele pasaje despre schimbări. Unele pasaje se sprijină pe una sau două observații: ponderea celor care lucrează la distanță pentru firme din alte țări a fost de 3% în 2024 și de 8% în 2025 (UNHCR 2025, 40). Altele se sprijină pe date din mai mulți ani: ponderea refugiaților care lucrează a crescut la fiecare măsurătoare, din 2022 până în 2025 (UNHCR 2025, 39). Situațiile descrise în primele le încadrăm ca semnale slabe, iar pe cele descrise în celelalte, ca tendințe.</p>
+<p><strong>Semnalul slab</strong> este un semn că o schimbare perturbatoare ar putea fi în curs (Policy Horizons Canada 2024, modulul 3, slide 6). Ceva diferit începe să se întâmple și ar putea avea un efect perturbator asupra sistemului studiat (slide 4). Nu știm încă dacă schimbarea va continua, de aceea semnalul este „slab”.</p>
+<p><strong>Tendințele</strong> sunt mărimi sau schimbări care evoluează treptat, într-o direcție anume, pe o perioadă lungă de timp (Hines și Bishop 2013, 42).</p>
+<p>Deosebirea dintre ele este gradul de incertitudine. Tendințele sunt semnalele mai puternice ale schimbării, iar evoluția semnalelor slabe este mai incertă (Hines și Bishop 2013, 37).</p>
+<h3>2. Cum încadrăm o situație din text</h3>
+<p><strong>Semnalul slab</strong> se stabilește în doi pași.</p>
+<ol>
+<li><em>Căutăm observațiile.</em> Găsim una sau două întâmplări ori puncte de date care indică faptul că o schimbare ar putea începe sau ar fi în curs (Policy Horizons Canada 2024, modulul 3, slide 6).</li>
+<li><em>Le comparăm cu ce știm deja.</em> Decidem dacă putem atașa informația unei tendințe, unui fenomen etc. existent, dar în schimbare. Dacă putem, informația ne întărește înțelegerea a ceea ce știam că se schimbă. Dacă nu putem, o încadrăm ca semnal slab și s-ar putea să fie nevoie să ne schimbăm înțelegerea temei (Kuosa 2010, 46).</li>
+</ol>
+<p><strong>Tendința</strong> se stabilește prin două întrebări.</p>
+<ol>
+<li><em>Are o direcție?</em> Putem spune despre ea „mai mult” sau „mai puțin”, „crește” sau „scade” (Hines și Bishop 2013, 42).</li>
+<li><em>Câte date avem?</em> O tendință semnificativă are multe date care o susțin (Policy Horizons Canada 2024, modulul 3, slide 12). De aceea notăm toate măsurătorile găsite, cu anul fiecăreia, și pe cele care contrazic tendința.</li>
+</ol>
+<h3>3. După ce condiții le alegem</h3>
+<p>Echipa va încadra ca semnale slabe și ca tendințe mai multe situații decât încap în chestionar. Le alegem după condiții diferite, pentru că semnalul slab aduce ceva nou, iar tendința poate fi deja cunoscută.</p>
+<p><strong>Semnalul slab</strong> este util dacă răspundem „da” la patru întrebări (Policy Horizons Canada 2024, modulul 3, slide 7):</p>
+<ul>
+<li><strong>Este semnificativ?</strong> Ar putea produce o schimbare semnificativă, perturbatoare, în sistem. Schimbarea poate fi foarte mare într-un singur domeniu sau poate avea urmări în mai multe domenii.</li>
+<li><strong>Este nou?</strong> Publicul studiului nu îl cunoaște sau nu l-a luat încă în calcul.</li>
+<li><strong>Este plauzibil?</strong> Se pot descrie una sau mai multe căi prin care ar putea schimba sistemul.</li>
+<li><strong>Este în intervalul studiului?</strong> Este probabil să se producă în intervalul studiului.</li>
+</ul>
+<p><strong>Tendința</strong> o alegem dacă este relevantă pentru viitor, dar nu a fost luată destul în seamă de politici și de societate până acum (Amanatidou et al. 2012, 215). Motivul este că temele legate de migrație și refugiați sunt percepute de societate altfel decât arată datele. Este premisa de la care pornim; nu am verificat-o încă pe o sursă. Amanatidou et al. folosesc condiția pentru problematici care sunt deja cunoscute, dar pot fi considerate totuși emergente. Noi o folosim pentru tendințe, pentru că și ele pot fi deja cunoscute.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2>Exemple</h2>Exemplele arată pașii, de la pasajul din document la itemul din chestionar. Nu toate condițiile au răspuns, iar semnalele slabe și tendințele din chestionar le alege echipa de proiect.
+<h3>Exemplul 1. Semnal slab: munca la distanță pentru firme din alte țări</h3>
+<p><strong>Pasajul din document.</strong> Ponderea celor care lucrează la distanță pentru organizații din alte țări „has increased from 3% in 2024 to 8%” (UNHCR 2025, 40). „Alte țări” înseamnă nici România, nici Ucraina. În 2025, procentul este calculat la 455 de respondenți care lucrează.</p>
+<p><strong>Cum o încadrăm</strong></p>
+<ul>
+<li><strong>Avem unul sau două puncte de date care indică o schimbare?</strong> Da, două: 2024 și 2025.</li>
+<li><strong>O putem atașa unei tendințe existente?</strong> Cea mai apropiată este tendința din exemplul 2: tot mai mulți refugiați lucrează. Considerăm că nu o putem atașa, pentru că tendința arată câți refugiați lucrează, iar informația de aici arată pentru ce firme lucrează. O încadrăm deci ca semnal slab.</li>
+</ul>
+<p><strong>Condițiile</strong></p>
+<table class="ex"><thead><tr><th scope="col">Condiția</th><th scope="col">Răspuns</th></tr></thead><tbody>
+<tr><td data-l="Condiția">Semnificativ</td><td data-l="Răspuns">Considerăm că da: integrarea poate merge mai bine când refugiații au un angajator din România decât atunci când lucrează la distanță pentru firme din alte țări.</td></tr>
+<tr><td data-l="Condiția">Nou</td><td data-l="Răspuns">Probabil. În rezumatele citite, am găsit o singură lucrare despre munca la distanță (Rosca și Goktas 2026), iar ea analizează oferte de muncă. Din runda 1 aflăm dacă participanții cunosc situația.</td></tr>
+<tr><td data-l="Condiția">Plauzibil</td><td data-l="Răspuns">Da. Raportul descrie o cale posibilă: venituri care depind mai puțin de piața locală a muncii și de limba română (p. 40).</td></tr>
+<tr><td data-l="Condiția">În intervalul studiului</td><td data-l="Răspuns">Nu putem răspunde: orizontul de timp nu este decis.</td></tr>
+</tbody></table>
+<p><strong>Itemul, runda 1</strong> (fără dovezi)</p>
+<blockquote><p>„În 2025, față de 2024, o parte mai mare dintre refugiații din Ucraina care aveau un loc de muncă lucra din România, la distanță, pentru firme din alte țări decât România și Ucraina.”</p><p>a) Din ce știți, această situație există? (da, nu, nu știu) b) Ce argumente aveți?</p></blockquote>
+<p><strong>Itemul, runda 2:</strong> aceeași afirmație și aceleași întrebări, cu argumentele din runda 1, fără nume, și cu dovada: „3% în 2024, 8% în 2025 (UNHCR 2025, 40)”.</p>
+<h3>Exemplul 2. Tendință: tot mai mulți refugiați lucrează</h3>
+<p><strong>Pasajul din document.</strong> Situația angajării refugiaților ucraineni din România „shows a consistent upward trajectory” (UNHCR 2025, 38). Ponderea celor care lucrează, dintre refugiații de vârstă activă, este de 14% în 2022, 32% în 2023, 43% în 2024 și 51% în 2025 (p. 39).</p>
+<p><strong>Cum o încadrăm</strong></p>
+<ul>
+<li><strong>Putem spune „crește” sau „scade”?</strong> Da, crește de la fiecare an la următorul.</li>
+<li><strong>Are multe date care o susțin?</strong> Are patru măsurători anuale. Considerăm că ajung pentru un exemplu, deși patru ani sunt puțini pentru „o perioadă lungă de timp”.</li>
+<li><strong>Notăm și datele care o contrazic.</strong> Un alt sondaj din recenzie găsește numai 21,7% angajați, din 399 de respondenți (Teodorescu et al. 2025). Eșantionul este de conveniență, iar chestionarul a fost distribuit între 19 iulie 2024 și 15 martie 2025 (p. 5). Cifra nu infirmă creșterea, dar o arătăm în runda 2.</li>
+</ul>
+<p><strong>Condiția</strong></p>
+<ul>
+<li><strong>Este relevantă pentru viitor?</strong> Considerăm că da, pentru că de muncă depinde cât sprijin le mai este necesar refugiaților.</li>
+<li><strong>A fost luată destul în seamă de societate?</strong> Nu am verificat direct. Un indiciu indirect, despre cum sunt priviți refugiații, nu despre munca lor: un articol arată că dezinformarea din România prezintă protecția temporară a refugiaților ucraineni ca tratament preferențial (Tătar 2026, 237).</li>
+<li><strong>A fost luată destul în seamă de politici?</strong> Nu am verificat. Condiția se verifică pe documentele de pe agenda instituțiilor, enumerate în tabul Conceptele.</li>
+</ul>
+<p><strong>Itemul, runda 1</strong> (fără dovezi)</p>
+<blockquote><p>„Din 2022 încoace, o parte tot mai mare dintre refugiații din Ucraina de vârstă activă care locuiesc în România lucrează.”</p><p>a) Din ce știți, această situație există? (da, nu, nu știu) b) Ce argumente aveți?</p></blockquote>
+<p><strong>Itemul, runda 2:</strong> aceeași afirmație și aceleași întrebări, cu argumentele din runda 1 și cu ambele dovezi: seria 14%, 32%, 43%, 51% și cifra de 21,7%.</p>
+</div></section>
+</div>
+<div id="metodologie" role="tabpanel" aria-labelledby="t-metodologie">
+<section class="band"><div class="in txt">
+<h2>Ce metodă folosim</h2>
+<p>Participanții dintr-un singur mediu pot vedea o situație pe care ceilalți nu o cunosc. De aceea vrem să aflăm și unde sunt de acord participanții, și unde nu sunt. Varianta de Delphi care caută punctele de vedere opuse se numește Policy Delphi, iar consensul nu este scopul ei principal (Turoff 2002, 80).</p>
+<p>Participanții răspund online, în două runde. La fiecare afirmație spun două lucruri:</p>
+<ul>
+<li>dacă, din ce știu ei, situația există: „da”, „nu” sau „nu știu”;</li>
+<li>ce argumente au.</li>
+</ul>
+<p>În prima rundă, participanții nu văd dovezile noastre, ca să aflăm ce cunosc ei. În a doua, văd dovezile și argumentele celorlalți și răspund din nou. Etapele sunt în tabul Procesul.</p>
+<p>Cerem argumentele în ambele runde. Doi oameni pot da același răspuns din motive foarte diferite, iar motivele pot spune mai mult decât răspunsul. De aceea, unii cercetători le cer participanților la Policy Delphi să explice ce au răspuns (de Loë et al. 2016, 84). La fel au procedat și Dalkey și Helmer: întrebările lor urmăreau să afle raționamentul din spatele răspunsului (1963, 458).</p>
+<p>Și o schimbare poate avea motive diferite. Un participant poate fi convins de un argument, se poate răzgândi după ce a avut timp să se gândească sau se poate lua după majoritate, care îi influențează pe participanți și când greșește (Bolger et al. 2011, 1679). Fish et al. i-au întrebat pe participanții la trei studii Delphi de ce și-au schimbat scorul. Cel mai des, ei au spus că au avut timp să se gândească sau că s-au pus în locul altora (2020, 122). Explicațiile ne ajută să deosebim motivele, dar au o limită: participanții spun de ce cred ei că s-au schimbat, iar răspunsul lor poate fi influențat de ce cred că vor cercetătorii să audă (Fish et al. 2020, 127). De aceea nu punem o întrebare separată despre schimbarea răspunsului: citim argumentele din runda a doua.</p>
+<p>În studiile Delphi care caută consensul, participanții își revizuiesc răspunsul sau spun de ce rămân în afara consensului (Pfeiffer 1968, 152, citat în Hsu și Sandford 2007, 3). Consensul nu este scopul nostru principal, deci cerem argumente tuturor, oricare ar fi răspunsul lor.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2>Cum agregăm răspunsurile</h2>
+<p>Pentru fiecare afirmație facem doi pași, în ordinea descrisă de Turoff (2002, 88): întâi ne uităm la răspunsurile tuturor, apoi verificăm dacă diferențele vin din mediul participanților.</p>
+<ol>
+<li><strong>Agregăm răspunsurile tuturor participanților.</strong> Calculăm câți dintre cei care au răspuns sunt de acord că situația există.</li>
+<li><strong>Comparăm mediile.</strong> Calculăm ce parte dintre participanții din fiecare mediu este de acord că situația există.</li>
+</ol>
+<p>Facem al doilea pas la toate afirmațiile, oricâți participanți sunt de acord că situația există. Altfel, totalul poate ascunde răspunsurile participanților dintr-un mediu întreg.</p>
+<h3>Cine a mai agregat așa răspunsurile</h3>
+<p>În studiile citite, nu am găsit unul care să facă toți pașii noștri. Pe bucăți, i-au mai făcut însă și alți autori:</p>
+<ul>
+<li><strong>Totalul și grupurile.</strong> Blom-Ham et al. au avut un panel din trei grupuri: persoane care au trăit ele însele problema studiată, profesioniști din urgențe și cercetători. Au calculat procentul de acord pe tot panelul și în fiecare grup, la fiecare rundă (2026, 4, 7). Spre deosebire de noi, au lucrat cu un prag, de 75%.</li>
+<li><strong>Diferențele dintre grupuri.</strong> Campbell et al. au comparat două câte două 11 paneluri, între care pacienți, îngrijitori și medici de familie, dar au măsurat acordul dintre ele cu un coeficient statistic, kappa al lui Cohen (2004, 430).</li>
+<li><strong>Diferențele dintre runde.</strong> Kattirtzi și Winskel au numărat, la fiecare afirmație, câți participanți și-au schimbat răspunsul în runda a doua. La afirmațiile despre încălzirea clădirilor, l-au schimbat mai puțin de 20% (2020, manuscris, 16).</li>
+</ul>
+<h3>Numărul de răspunsuri, fără prag</h3>
+<p>Lucrăm fără prag, adică fără un procent de la care să spunem că există acord. Turoff cere ca rezumatul să arate la ce afirmații răspunsurile sunt polarizate și la ce afirmații sunt răspândite pe toată scala (2002, 88). Atzeni et al. au făcut un Policy Delphi în două runde fără să stabilească dinainte un prag, ca să arate și acordul, și dezacordul (2026). Prezentăm numărul de răspunsuri, fără să spunem „cei mai mulți” sau „puțini”.</p>
+<h3>Alternativa cantitativă</h3>
+<p>Pragul diferă de la un studiu Delphi la altul. Într-o recenzie a 100 de studii, cea mai frecventă definiție a consensului era procentul de acord, folosită în 25 dintre ele. Pragul median era 75%, iar pragurile variau între 50% și 97% (Diamond et al. 2014, citat în Drumm et al. 2022, 2233).</p>
+<h3>Răspunsurile pe medii, lângă total</h3>
+<p>Mediile pot avea mărimi diferite. Dacă am număra pur și simplu răspunsurile, participanții din mediile mari ar influența mai mult rezultatul. De aceea arătăm, lângă total, câți participanți sunt de acord că situația există, în fiecare mediu. Când totalul și răspunsurile pe medii duc la concluzii diferite, spunem asta și citim argumentele participanților din fiecare mediu.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2 id="configuratii">Analiza primei runde</h2>
+<h3>Ce colectăm în runda 1 și ce trimitem în runda a doua</h3>
+<p>În runda 1, participanții primesc afirmațiile, fără dovezi. De la fiecare participant colectăm trei lucruri. Primul este răspunsul la întrebarea „Din ce știți, această situație există?”, pentru fiecare afirmație: „da”, „nu” sau „nu știu”. Al doilea sunt argumentele pentru răspuns. Al treilea sunt situațiile pe care participantul le-a văzut în ultimul an și care nu sunt printre afirmații. Din ele, în runda a doua trimitem două: argumentele, fără nume și fără mediul din care vin, și afirmații noi, formulate din situațiile adăugate. Fiecare participant își vede și propriul răspuns din runda 1. Câți participanți au răspuns „da”, „nu” sau „nu știu” nu trimitem, ca să nu le influențăm răspunsul; cifrele le folosim în analiza finală. La ce am colectat adăugăm în runda a doua dovezile. Afirmațiile din runda 1 rămân neschimbate; dacă una a fost înțeleasă diferit, îi adăugăm o explicație.</p>
+<p>„Acord” înseamnă că participanții răspund „da”: din ce știu ei, situația există. „Dezacord” înseamnă că unii răspund „da”, iar alții „nu”. Răspunsurile „nu știu” le numărăm separat: ele arată cine nu cunoaște situația, iar „nu”, cine o contestă. Numai runda 1 arată cine cunoaște situația: după ea, toți participanții au aflat de situație din întrebări.</p>
+<h3>La ce folosesc argumentele din runda 1</h3>
+<p>În runda 1 cerem fiecărui participant și argumentele, fiindcă din „da” sau „nu” nu aflăm trei lucruri. Primul: dacă participanții au înțeles afirmația la fel. Doi participanți pot răspunde „nu” la afirmații pe care le-au înțeles diferit, iar atunci nu tragem nicio concluzie din răspunsurile lor. Al doilea: ce recomandăm când dezacordul rămâne. Dacă participanții folosesc surse diferite, punem dovezile împreună; dacă dovezile sunt nesigure, recomandăm studii noi (Kattirtzi și Winskel 2020, manuscris, 5). Al treilea: ce informații au participanții și nu avem noi. Dacă un participant contestă cu argumente bune o tendință, verificăm din nou datele și putem completa baza de dovezi.</p>
+<p>Pentru analiza finală păstrăm și răspunsul fiecărui participant din runda 1, ca să îl comparăm cu cel din runda a doua.</p>
+<p>Răspunsurile arată cine este de acord că situația există. Dacă situația există și dacă dovezile converg aflăm din documente. Ce recomandăm hotărâm după runda a doua, după <a href="#recomandari">tabelul de mai jos</a>.</p>
+<p>Dacă participanții contestă cu argumente bune o situație încadrată ca tendință, verificăm din nou datele. Dacă datele nu mai susțin tendința, încadrăm din nou situația, după pașii din tabul Inputuri pentru Delphi. În raport, tendințele apar separat de problematicile emergente.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2 id="intre-runde">Între cele două runde: cum citim răspunsurile și cum încadrăm situațiile</h2>
+<p>„Acord” înseamnă că participanții sunt de acord că situația există. Dovezile converg când măsurători din ani diferiți sau surse diferite arată aceeași schimbare. Când dovezile nu converg, deosebim două cazuri. Dacă participanții din cel puțin un mediu sunt de acord că situația există sau dacă sunt de acord puțini participanți, din medii diferite, o încadrăm ca problematică emergentă în forma ontologică. Forma epistemologică lipsește, fiindcă nu avem destule dovezi ca schimbarea să fie recunoscută (Mazri 2017, 2059–60); lipsa aceasta o numim evidence gap (lacună de dovezi). Forma societală nu o putem stabili din răspunsuri: participanții își spun în panel numai părerea, deci acordul lor nu este o recunoaștere oficială (Mazri 2017, 2060). Altfel, situația rămâne încadrată ca semnal slab.</p>
+<p>La început, o problematică emergentă abia este cunoscută. Au auzit de ea numai unul sau doi oameni, probabil marginali; cei mai mulți experți nu știu de ea, iar când află, de obicei o resping (Dator 2018, 8). Dator folosește respingerea ca test: dacă cei mai mulți oameni sunt de acord cu o problematică, ea nu mai este emergentă, fiindcă a devenit tendință, problemă sau oportunitate (2018, 8). Deci la o problematică emergentă ne așteptăm ca puțini participanți să fie de acord că situația există. În răspunsuri, operaționalizăm așteptarea aceasta în două feluri: acord preponderent într-un singur mediu sau un număr mic, dar semnificativ, de participanți de acord, din medii diferite. Două exemple inventate, cu câte cinci participanți din fiecare mediu. Primul: sunt de acord toți cei cinci participanți din RLO și CLO și niciunul din celelalte medii, adică 5 din 20. Al doilea: este de acord câte un participant din instituțiile publice, din organizațiile internaționale și din RLO și CLO, adică 3 din 20.</p>
+<p>Dacă dovezile converg către o tendință, încadrarea este tendință pe toate rândurile din tabelul rundei a doua. Rândul schimbă numai recomandarea.</p>
+<p>Lucrăm fără prag. Dacă într-un mediu rămân participanți care nu sunt de acord că situația există, raportul arată câți sunt și ce argumente au, lângă recomandare. Dacă participanții din toate mediile sunt de acord că situația există abia în runda a doua, raportul arată ce argumente au adus în runda a doua. Recomandările urmează încadrarea (tabul Conceptele). La o tendință, schimbarea este deja în curs, deci recomandarea privește răspunsul la ea. Adresarea în parteneriat o recomandăm când participanții din toate mediile sunt de acord că situația există. Când nu sunt, recomandăm întâi cercetare și comunicare, ca tema să ajungă la nivelul societal, la care putem avea intervenții. La o problematică emergentă recomandăm două lucruri. Primul este cercetarea, fiindcă lipsesc dovezile. Al doilea este anticiparea. Scanarea orizontului îi ajută pe cei care fac politici să anticipeze mai bine și mai devreme problematicile emergente (Amanatidou et al. 2012, 209). La Molitor, abordarea anticipativă îi permite unei companii să pregătească sau să dezvolte din timp produse sau proceduri alternative și să își folosească mai bine resursele (1977, 13). Organizațiile din mediile noastre nu fac produse. Translatăm conceptul pentru ele: anticiparea înseamnă atenție la intervenții, proceduri și politici alternative, pregătirea lor din timp și pilotarea lor. La un semnal slab recomandăm monitorizare: semnalele slabe, când sunt detectate corect, comparate între ele și interpretate în contextul lor, pot da informații despre riscurile și oportunitățile care pot apărea (Mazri 2017, 2063).</p>
+<p>Comparăm câți participanți sunt de acord că situația există în runda 1 și în runda a doua, în fiecare mediu. Pe măsură ce se adună dovezi, un semnal este mai acceptat și mai recunoscut (Amanatidou et al. 2012, 215). Când în runda a doua sunt de acord mai mulți participanți decât în runda 1, situația devine mai vizibilă în exercițiu. Ne așteptăm atunci ca, pe măsură ce apar dovezi, să o încadrăm ca problematică emergentă. Dar când dovezile s-au adunat, semnalul nu mai este nou, iar posibilitatea de a preveni efectele negative se poate pierde (215). De aceea recomandăm atenție sporită și monitorizare, înainte ca dovezile să conveargă. Dacă participanții nu aduc niciun argument, raportăm numai creșterea, fiindcă poate s-au luat după majoritate (Makkonen et al. 2016, 62). Și Herbert-Read et al. au comparat evaluările făcute în runde diferite (2022, manuscris, 24–27).</p>
+<p>La afirmațiile făcute din situațiile adăugate de participanți, participanții răspund o singură dată, în runda a doua. Le agregăm la fel, dar le raportăm separat. Fiindcă au un singur răspuns, le citim în partea 1 a tabelului numai după runda a doua: pe rândul al doilea, dacă participanții din toate mediile sunt de acord; pe rândul al treilea sau al patrulea, dacă numai unii sunt de acord. Folosim coloana „Dovezile nu converg”, până când găsim dovezi.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2>Ce adaugă runda a doua</h2>
+<p>Runda a doua arată cum răspund participanții după ce văd dovezile asociate cu problematica prezentată în runda 1. Comparăm răspunsurile lor din cele două runde. După fiecare rundă avem, pentru fiecare afirmație, o configurație: din ce medii vin participanții care sunt de acord că situația există. Ne așteptăm la mai multe configurații: acord în toate mediile; acord în toate mediile, în afară de unul; acord în unele medii, dar nu și în altele; acord preponderent într-un singur mediu; un număr mic, dar semnificativ, de participanți de acord, din medii diferite; dezacord în interiorul fiecărui mediu. De la o rundă la alta, răspunsurile se pot schimba, iar schimbarea o numim dinamică. Anticipăm două dinamici, acordul crește sau răspunsurile rămân la fel, și le interpretăm așa:</p>
+<ul>
+<li><strong>Mai mulți participanți sunt de acord că situația există.</strong> Un participant poate trece de la „nu” sau „nu știu” la „da” din două motive, iar argumentele lui arată care dintre ele este. Primul motiv sunt dovezile: dacă argumentele lui se referă la ele, probabil că în runda 1 nu le cunoștea. Al doilea motiv sunt ceilalți participanți. În studiile citate de Makkonen et al., participanții aflați în minoritate și-au schimbat răspunsul spre cel al majorității, fie că majoritatea avea dreptate, fie că nu (2016, 62). De aceea, dacă participantul nu aduce niciun argument, poate că s-a luat după majoritate. La noi, participanții nu văd câți au răspuns „da”, deci pot numai să deducă majoritatea din argumentele celorlalți.</li>
+<li><strong>Răspunsurile nu se schimbă.</strong> Sunt două cazuri. Participanții care erau de acord în runda 1 rămân de acord: dovezile nu le-au schimbat răspunsul. Participanții care nu erau de acord rămân în dezacord și după ce văd dovezile. În al doilea caz, dacă dovezile converg, situația rămâne încadrată ca tendință, oricâți participanți sunt de acord. Raportul prezintă dovezile lângă argumentele participanților care nu sunt de acord.</li>
+<li><strong>Mai puțini participanți sunt de acord că situația există.</strong> Dinamica aceasta nu este printre cele două: nu ne așteptăm să se întâmple, fiindcă nu am găsit-o în literatură.</li>
+</ul>
+<h3 id="recomandari">Runda a doua: ce concluzionăm și ce recomandăm</h3>
+<p>Încadrarea și recomandarea le facem după runda a doua, fiindcă abia atunci participanții au văzut dovezile și argumentele celorlalți. Tabelul are două părți, fiindcă răspunde la două întrebări diferite: cum încadrăm o situație și ce recomandăm și unde este dezacordul.</p>
+<p>Adresarea unei problematici în parteneriat o recomandăm numai când participanții din toate mediile sunt de acord că situația există și avem dovezi. Dialogul și formele de parteneriat dintre medii le recomandăm și când rămâne dezacord între ele. Celelalte recomandări din tabel și coloana „Ce înseamnă” sunt interpretările noastre.</p>
+<p>Înainte de a citi tabelul, verificăm din argumente dacă participanții au înțeles afirmația la fel. Dacă au înțeles-o diferit, nu tragem nicio concluzie din răspunsurile lor. Raportăm înțelesurile diferite și păstrăm încadrarea dată de dovezi, fără recomandare.</p>
+<p><strong>Partea 1. Cum încadrăm o situație și ce recomandăm.</strong> Fiecare situație se citește pe un singur rând.</p>
+<table>
+<thead><tr><th>Ce arată cele două runde</th><th>Dovezile converg</th><th>Dovezile nu converg</th></tr></thead>
+<tbody>
+<tr><td data-l="Ce arată cele două runde"><p><strong>Acord în toate mediile, în ambele runde</strong></p></td><td data-l="Dovezile converg"><p><strong>Tendință</strong>: adresare în parteneriat, ca răspuns la o schimbare deja în curs.</p></td><td data-l="Dovezile nu converg"><p><strong>Problematică emergentă, în forma ontologică</strong>. Forma epistemologică lipsește: evidence gap (lacună de dovezi). Recomandăm cercetare și anticipare: pregătirea din timp și pilotarea unor intervenții, proceduri și politici alternative.</p></td></tr>
+<tr><td data-l="Ce arată cele două runde"><p><strong>Acord în toate mediile abia în runda a doua</strong></p></td><td data-l="Dovezile converg"><p><strong>Tendință insuficient cunoscută și insuficient discutată în societate</strong>: cercetare, comunicare și intervenție în parteneriat.</p></td><td data-l="Dovezile nu converg"><p><strong>Problematică emergentă, în forma ontologică.</strong> Forma epistemologică lipsește: evidence gap (lacună de dovezi). Recomandăm cercetare și anticipare: pregătirea din timp și pilotarea unor intervenții, proceduri și politici alternative.</p></td></tr>
+<tr><td data-l="Ce arată cele două runde"><p><strong>Acord în cel puțin un mediu, dar nu în toate, sau puțini participanți de acord, din medii diferite, în runda a doua</strong></p></td><td data-l="Dovezile converg"><p><strong>Tendință.</strong> Recomandarea depinde de locul dezacordului și se citește în partea 2. Raportul arată ce argumente au participanții din fiecare mediu.</p></td><td data-l="Dovezile nu converg"><p><strong>Problematică emergentă, în forma ontologică.</strong> Forma epistemologică lipsește: evidence gap (lacună de dovezi). Recomandăm cercetare și anticipare: pregătirea din timp și pilotarea unor intervenții, proceduri și politici alternative.</p></td></tr>
+<tr><td data-l="Ce arată cele două runde"><p><strong>Dezacord în interiorul fiecărui mediu, în runda a doua</strong></p></td><td data-l="Dovezile converg"><p><strong>Tendință.</strong> Recomandarea depinde de locul dezacordului și se citește în partea 2. Raportul arată ce argumente au participanții din fiecare mediu.</p></td><td data-l="Dovezile nu converg"><p><strong>Semnal slab</strong>: monitorizare.</p></td></tr>
+</tbody>
+</table>
+<p><strong>Partea 2. Unde este dezacordul.</strong> Partea aceasta se aplică la rândurile al treilea și al patrulea din partea 1. Se pot potrivi mai multe rânduri; atunci le raportăm pe toate. Dacă participanții din mediul academic nu sunt de acord între ei, citim întâi rândul despre mediul academic.</p>
+<table>
+<thead><tr><th>Unde este dezacordul</th><th>Ce înseamnă</th><th>Ce recomandăm</th></tr></thead>
+<tbody>
+<tr><td data-l="Unde este dezacordul"><p><strong>Între medii, oricare ar fi ele</strong></p></td><td data-l="Ce înseamnă"><p>Participanții dintr-un mediu răspund altfel decât cei din alt mediu.</p></td><td data-l="Ce recomandăm"><p>Mai mult dialog între organizațiile din mediile respective și mai multe forme de parteneriat între ele.</p></td></tr>
+<tr><td data-l="Unde este dezacordul"><p><strong>Între participanții din mediul academic și cei din celelalte medii</strong></p></td><td data-l="Ce înseamnă"><p>Dovezile și acțiunea par deconectate.</p></td><td data-l="Ce recomandăm"><p>Mai mult dialog între mediul academic și celelalte medii și mai multe forme de parteneriat între ele.</p></td></tr>
+<tr><td data-l="Unde este dezacordul"><p><strong>Între participanții din instituțiile publice și cei din RLO, CLO și organizații internaționale</strong></p></td><td data-l="Ce înseamnă"><p>Politicile, retorica și realitatea din teren diferă.</p></td><td data-l="Ce recomandăm"><p>Mai mult dialog între aceste medii și mai multe forme de parteneriat între ele.</p></td></tr>
+<tr><td data-l="Unde este dezacordul"><p><strong>În interiorul unuia sau mai multor medii</strong></p></td><td data-l="Ce înseamnă"><p>Mediul nu explică diferențele.</p></td><td data-l="Ce recomandăm"><p>Atenție sporită și mai multă cercetare înainte de acțiune, ca să înțelegem mai bine tema.</p></td></tr>
+<tr><td data-l="Unde este dezacordul"><p><strong>În interiorul mediului academic</strong></p></td><td data-l="Ce înseamnă"><p>Rezultatele cercetării sunt ambigue sau neconcludente. Situația rămâne semnal slab.</p></td><td data-l="Ce recomandăm"><p>Mai multă cercetare.</p></td></tr>
+<tr><td data-l="Unde este dezacordul"><p><strong>Dezacord la multe problematici emergente, iar de fiecare parte sunt participanți din mai multe medii</strong></p></td><td data-l="Ce înseamnă"><p>Riscăm o situație ca în Olanda: o dispută lungă, în care aceleași informații sunt citite de unii ca eșec și de alții ca reușită (vezi sub tabel).</p></td><td data-l="Ce recomandăm"><p>Un dialog între participanți din toate cele patru medii.</p></td></tr>
+</tbody>
+</table>
+<p id="implicatii-dezacord"><strong>Ce implicații are dezacordul.</strong></p>
+<p><strong>Când dezacordul este între medii.</strong> Participanții au văzut aceleași dovezi, dar tot nu sunt de acord, iar participanții dintr-un mediu răspund altfel decât cei din alt mediu. Când oamenii încadrează diferit o problemă, Renn recomandă o discuție la care iau parte toți cei interesați (2015, secț. 3.4 și 5). Două cazuri au un înțeles aparte. Dacă nu sunt de acord participanții din mediul academic și cei din celelalte medii, dovezile și acțiunea par deconectate: fie cercetătorii văd semne pe care cei care decid nu le iau în seamă, fie se acționează fără cunoaștere nouă (Mazri 2017, 2061). Dacă nu sunt de acord participanții din instituțiile publice și cei din RLO, CLO și organizații internaționale, politicile, retorica și realitatea din teren diferă. A doua interpretare este propusă de noi.</p>
+<p><strong>Când dezacordul este generalizat.</strong> Participanții nu sunt de acord la multe problematici emergente, iar de fiecare parte sunt participanți din mai multe medii. Atunci riscăm o situație ca în Olanda. Acolo, parlamentul a cerut o evaluare a politicii de integrare a imigranților. Din aceleași informații, unii au înțeles că politica a eșuat complet, iar alții că a reușit complet (Scholten și Van Nispen 2008, 202). Cercetătorii care au făcut studiul au ajuns la concluzia că integrarea a reușit relativ și au fost susținuți de o fostă ministră (196, 199). Partidele de la guvernare au hotărât să susțină mai departe că politica a eșuat, oricare ar fi fost concluzia evaluării (196). Din aceste două pasaje deducem că de fiecare parte erau și cercetători, și politicieni. Comisia parlamentară care a făcut evaluarea trebuia să găsească o ieșire din dispută, dar a devenit parte din ea (194, 202). Un astfel de dezacord poate avea trei urmări:</p>
+<ul>
+<li><strong>Disputa poate dura mult.</strong> Când oamenii văd problema în feluri diferite, aleg și interpretează diferit faptele, deci faptele singure nu îi apropie (184).</li>
+<li><strong>Intervenția poate eșua.</strong> Conflictul dintre felurile de a vedea problema este una dintre cauzele pentru care politicile eșuează (185).</li>
+<li><strong>Cercetarea nouă poate să nu rezolve disputa.</strong> Încercările de a apropia părțile au înmulțit studiile și au dus adesea la o dispută între analize (185).</li>
+</ul>
+<p>De aceea recomandăm un dialog între participanți din toate cele patru medii. Consultarea și negocierea obișnuite nu par să ajungă când oamenii nu văd la fel problema (185). În dialog, fiecare spune deschis cum vede problema, își reexaminează punctul de vedere și se pune în locul celorlalți (Rein și Schön 1994, 176, citați în Scholten și Van Nispen 2008, 185). Și Renn recomandă ca, în astfel de cazuri, un grup larg de oameni să discute deschis argumentele, convingerile și valorile (2015, secț. 3.4).</p>
+<p>Dacă dezacordul nu este generalizat, nu știm dacă riscul acesta există.</p>
+<p><strong>Când dezacordul este în interiorul unuia sau mai multor medii.</strong> Mediul nu explică diferențele. Recomandăm atenție sporită și mai multă cercetare înainte de acțiune, ca să înțelegem mai bine tema. Când dovezile sunt nesigure, pot fi necesare studii noi (Kattirtzi și Winskel 2020, manuscris, 5).</p>
+<p><strong>Când dezacordul este în interiorul mediului academic.</strong> Participanții din mediul academic nu sunt de acord între ei că situația există. Citim dezacordul lor ca semn că rezultatele cercetării sunt ambigue sau neconcludente. Semnalul slab este un semn că o schimbare perturbatoare ar putea fi în curs (Policy Horizons Canada 2024, modulul 3, slide 6). Nu știm încă dacă schimbarea va continua, de aceea semnalul este „slab”. Deosebirea față de tendință este gradul de incertitudine: evoluția semnalelor slabe este mai incertă (Hines și Bishop 2013, 37). Cât timp rezultatele sunt ambigue, incertitudinea rămâne, deci situația rămâne semnal slab. Recomandăm mai multă cercetare.</p>
+<p><strong>Ce facem depinde de motivul dezacordului.</strong> Îl aflăm din argumente (Kattirtzi și Winskel 2020, manuscris, 5):</p>
+<ul>
+<li>participanții folosesc surse diferite: punem dovezile împreună;</li>
+<li>dovezile sunt nesigure: recomandăm studii noi;</li>
+</ul>
+<p>Urmările unui dezacord generalizat sunt posibile, nu sigure.</p>
+</div></section>
+</div>
+<div id="referinte" role="tabpanel" aria-labelledby="t-referinte">
+<section class="band"><div class="in refs">
+<h2>Referințe</h2>
+<p id="ref-amanatidou2012">Amanatidou, Effie, Maurits Butter, Vicente Carabias, et al. 2012. „On Concepts and Methods in Horizon Scanning: Lessons from Initiating Policy Dialogues on Emerging Issues”. <em>Science and Public Policy</em> 39 (2): 208–21. <a href="https://doi.org/10.1093/scipol/scs017">https://doi.org/10.1093/scipol/scs017</a>.</p>
+<p id="ref-atzeni2026">Atzeni, Michela, Giulia Cossu, Massimo Tusconi, et al. 2026. „International Expert Priorities for Promoting Recovery and Coercion-Free Practices in Psychosocial Disability: A Delphi Study”. <em>Alpha Psychiatry</em> 27 (2): 46500. <a href="https://doi.org/10.31083/ap46500">https://doi.org/10.31083/ap46500</a>.</p>
+<p id="ref-blomham2026">Blom-Ham, Wietske H. W., Niek Galenkamp, Lisa Adams Wolf, et al. 2026. „Defining the Concept of Mental Dysregulation in Patients Requiring Ambulance and Emergency Department Care; Results of an International Modified Delphi Study”. <em>BMC Emergency Medicine</em> 26: 347. <a href="https://doi.org/10.1186/s12873-026-01741-2">https://doi.org/10.1186/s12873-026-01741-2</a>.</p>
+<p id="ref-bolger2011">Bolger, Fergus, Andrew Stranieri, George Wright, și John Yearwood. 2011. „Does the Delphi Process Lead to Increased Accuracy in Group-Based Judgmental Forecasts or Does It Simply Induce Consensus amongst Judgmental Forecasters?”. <em>Technological Forecasting and Social Change</em> 78 (9): 1671–80. <a href="https://doi.org/10.1016/j.techfore.2011.06.002">https://doi.org/10.1016/j.techfore.2011.06.002</a>.</p>
+<p id="ref-campbell2004">Campbell, S. M., T. Shield, A. Rogers, și L. Gask. 2004. „How Do Stakeholder Groups Vary in a Delphi Technique about Primary Mental Health Care and What Factors Influence Their Ratings?”. <em>Quality and Safety in Health Care</em> 13 (6): 428–34. <a href="https://doi.org/10.1136/qshc.2003.007815">https://doi.org/10.1136/qshc.2003.007815</a>.</p>
+<p id="ref-dalkey1963">Dalkey, Norman, și Olaf Helmer. 1963. „An Experimental Application of the Delphi Method to the Use of Experts”. <em>Management Science</em> 9 (3): 458–67. <a href="http://www.jstor.org/stable/2627117">http://www.jstor.org/stable/2627117</a>.</p>
+<p id="ref-dator2018">Dator, Jim. 2018. „Emerging Issues Analysis: Because of Graham Molitor”. <em>World Futures Review</em> 10 (1): 5–10. <a href="https://doi.org/10.1177/1946756718754895">https://doi.org/10.1177/1946756718754895</a>.</p>
+<p id="ref-deloe2016">de Loë, Rob C., Natalya Melnychuk, Dan Murray, și Ryan Plummer. 2016. „Advancing the State of Policy Delphi Practice: A Systematic Review Evaluating Methodological Evolution, Innovation, and Opportunities”. <em>Technological Forecasting and Social Change</em> 104: 78–88. <a href="https://doi.org/10.1016/j.techfore.2015.12.009">https://doi.org/10.1016/j.techfore.2015.12.009</a>.</p>
+<p id="ref-drumm2022">Drumm, Sarah, Catriona Bradley, și Frank Moriarty. 2022. „«More of an Art than a Science»? The Development, Design and Mechanics of the Delphi Technique”. <em>Research in Social and Administrative Pharmacy</em> 18 (1): 2230–36. <a href="https://doi.org/10.1016/j.sapharm.2021.06.027">https://doi.org/10.1016/j.sapharm.2021.06.027</a>.</p>
+<p id="ref-dujardin2021">Dujardin, Yannick. 2021. „Dialectical Waves of Change: Using Dialectics, Emerging Issue Analysis and the Futures Wheel to Develop a Tool for Applied Futures Research”. <em>World Futures Review</em> 13 (3–4): 176–94. <a href="https://doi.org/10.1177/19467567211027343">https://doi.org/10.1177/19467567211027343</a>.</p>
+<p id="ref-fish2020">Fish, Rebecca, Steven MacLennan, Bilal Alkhaffaf, și Paula R. Williamson. 2020. „«Vicarious Thinking» Was a Key Driver of Score Change in Delphi Surveys for COS Development and Is Facilitated by Feedback of Results”. <em>Journal of Clinical Epidemiology</em> 128: 118–29. <a href="https://doi.org/10.1016/j.jclinepi.2020.09.028">https://doi.org/10.1016/j.jclinepi.2020.09.028</a>.</p>
+<p id="ref-herbertread2022">Herbert-Read, James E., Ann Thornton, Diva J. Amon, et al. 2022. „A Global Horizon Scan of Issues Impacting Marine and Coastal Biodiversity Conservation”. <em>Nature Ecology &amp; Evolution</em> 6 (9): 1262–70. Manuscris acceptat. <a href="https://doi.org/10.1038/s41559-022-01812-0">https://doi.org/10.1038/s41559-022-01812-0</a>.</p>
+<p id="ref-hiltunen2008">Hiltunen, Elina. 2008. „Good Sources of Weak Signals: A Global Study of Where Futurists Look for Weak Signals”. <em>Journal of Futures Studies</em> 12 (4): 21–44.</p>
+<p id="ref-hines2013">Hines, Andy, și Peter C. Bishop. 2013. „Framework Foresight: Exploring Futures the Houston Way”. <em>Futures</em> 51: 31–49. <a href="https://doi.org/10.1016/j.futures.2013.05.002">https://doi.org/10.1016/j.futures.2013.05.002</a>.</p>
+<p id="ref-hsu2007">Hsu, Chia-Chien, și Brian A. Sandford. 2007. „The Delphi Technique: Making Sense of Consensus”. <em>Practical Assessment, Research, and Evaluation</em> 12: 10. <a href="https://doi.org/10.7275/pdz9-th90">https://doi.org/10.7275/pdz9-th90</a>.</p>
+<p id="ref-kattirtzi2020">Kattirtzi, Michael, și Mark Winskel. 2020. „When Experts Disagree: Using the Policy Delphi Method to Analyse Divergent Expert Expectations and Preferences on UK Energy Futures”. <em>Technological Forecasting and Social Change</em> 153: 119924. Manuscris acceptat. <a href="https://doi.org/10.1016/j.techfore.2020.119924">https://doi.org/10.1016/j.techfore.2020.119924</a>.</p>
+<p id="ref-krogh2024">Krogh, Andreas Hagedorn, și Peter Triantafillou. 2024. „Developing New Public Governance as a Public Management Reform Model”. <em>Public Management Review</em> 26 (10): 3040–56. <a href="https://doi.org/10.1080/14719037.2024.2313539">https://doi.org/10.1080/14719037.2024.2313539</a>.</p>
+<p id="ref-kuosa2010">Kuosa, Tuomo. 2010. „Futures Signals Sense-Making Framework (FSSF): A Start-Up Tool to Analyse and Categorise Weak Signals, Wild Cards, Drivers, Trends and Other Types of Information”. <em>Futures</em> 42 (1): 42–48. <a href="https://doi.org/10.1016/j.futures.2009.08.003">https://doi.org/10.1016/j.futures.2009.08.003</a>.</p>
+<p id="ref-makkonen2016">Makkonen, Marika, Teppo Hujala, și Jussi Uusivuori. 2016. „Policy Experts’ Propensity to Change Their Opinion along Delphi Rounds”. <em>Technological Forecasting and Social Change</em> 109: 61–68. <a href="https://doi.org/10.1016/j.techfore.2016.05.020">https://doi.org/10.1016/j.techfore.2016.05.020</a>.</p>
+<p id="ref-mazri2017">Mazri, Chabane. 2017. „(Re) Defining Emerging Risks”. <em>Risk Analysis</em> 37 (11): 2053–65. <a href="https://doi.org/10.1111/risa.12759">https://doi.org/10.1111/risa.12759</a>.</p>
+<p id="ref-molitor1977">Molitor, Graham T. T. 1977. „How to Anticipate Public-Policy Changes”. <em>S.A.M. Advanced Management Journal</em> 42 (Summer): 4–13.</p>
+<p id="ref-niederberger2024">Niederberger, Marlen, Julia Schifano, Stefanie Deckert, et al. 2024. „Delphi Studies in Social and Health Sciences—Recommendations for an Interdisciplinary Standardized Reporting (DELPHISTAR). Results of a Delphi Study”. <em>PLOS ONE</em> 19 (8): e0304651. <a href="https://doi.org/10.1371/journal.pone.0304651">https://doi.org/10.1371/journal.pone.0304651</a>.</p>
+<p id="ref-perlman2015">Perlman, Bruce J. 2015. „Emergency Management and the Management of Emergence”. <em>State and Local Government Review</em> 47 (1): 45–47. <a href="https://doi.org/10.1177/0160323X15575186">https://doi.org/10.1177/0160323X15575186</a>.</p>
+<p id="ref-phc2024">Policy Horizons Canada. 2024. „Module 3: Scanning”. <em>Foresight Training Manual</em>. <a href="https://horizons.service.canada.ca/en/our-work/learning-materials/foresight-training-manual-module-3-scanning/2/index.shtml">https://horizons.service.canada.ca/en/our-work/learning-materials/foresight-training-manual-module-3-scanning/2/index.shtml</a>.</p>
+<p id="ref-renn2015">Renn, Ortwin. 2015. „Stakeholder and Public Involvement in Risk Governance”. <em>International Journal of Disaster Risk Science</em> 6 (1): 8–20. <a href="https://doi.org/10.1007/s13753-015-0037-6">https://doi.org/10.1007/s13753-015-0037-6</a>.</p>
+<p id="ref-rosca2026">Rosca, Mariana, și Polat Goktas. 2026. „Digital Employment Pathways for Ukrainian Refugees in Romania: An Exploratory Study of Remote Job Offers”. <em>Humanities and Social Sciences Communications</em>, publicat online la 31 octombrie. <a href="https://doi.org/10.1057/s41599-026-07997-0">https://doi.org/10.1057/s41599-026-07997-0</a>.</p>
+<p id="ref-scholten2008">Scholten, P. W. A., și F. K. M. van Nispen. 2008. „Building Bridges Across Frames? A Meta-Evaluation of Dutch Integration Policy”. <em>Journal of Public Policy</em> 28 (2): 181–205. <a href="https://doi.org/10.1017/S0143814X08000846">https://doi.org/10.1017/S0143814X08000846</a>.</p>
+<p id="ref-tatar2026">Tătar, Marius-Ioan. 2026. „How Disinformation Turns Protection into a Threat: The Securitisation of Solidarity with Ukrainian Refugees in Romania”. <em>Analele Universității din Oradea. Seria: Relații Internaționale și Studii Europene</em> XVIII (Supplement no. 2): 229–50. <a href="https://doi.org/10.58603/GCYD4154">https://doi.org/10.58603/GCYD4154</a>.</p>
+<p id="ref-teodorescu2025">Teodorescu, Daniel, Iustin Cornel Petre, și Kamer-Ainur Aivaz. 2025. „Labor Market Integration of Ukrainian Refugees in Romania”. <em>Social Sciences</em> 14 (10): 607. <a href="https://doi.org/10.3390/socsci14100607">https://doi.org/10.3390/socsci14100607</a>.</p>
+<p id="ref-turoff2002">Turoff, Murray. 2002. „The Policy Delphi”. În <em>The Delphi Method: Techniques and Applications</em>, coordonat de Harold A. Linstone și Murray Turoff, 80–96.</p>
+<p id="ref-unhcr2025">UNHCR. 2025. <em>Socio-Economic Insights Survey: Romania</em>. Final Report. Decembrie 2025. <a href="https://data.unhcr.org/en/documents/details/124673">https://data.unhcr.org/en/documents/details/124673</a>.</p>
+</div></section>
+</div>
+<div id="en-proces" role="tabpanel" aria-labelledby="t-proces" lang="en" hidden>
+<section class="band"><div class="in">
+<h2>Stages of the Delphi process</h2>
+<p>The process has three parts: the team prepares the statements, the participants respond twice, and the team classifies the situations and decides what to recommend.</p>
+<p>The team looks for situations in the review and in the mapping. It classifies them as weak signals or as trends, following the definitions in the Inputs for the Delphi tab. It then selects which of them go into the questionnaire and writes one statement about each selected situation.</p>
+<p>In round 1, participants receive the statements without the evidence. For each statement they answer whether, as far as they know, the situation exists, and give their arguments. We do not show them the evidence, because we want to find out who knows the situation from their own work. At the end of the round, participants add situations they have seen that are not among the statements. We ask for this for three reasons. First, the statements come only from the documents the team has read. Second, documents appear late: between the moment an expert first talks about an idea and its publication in a serious journal, one to six years often pass (Molitor 1977, 10). Third, few people know about an issue at its beginning, and most established experts are unaware of it (Dator 2018, 8). Some of those who know may be participants in the panel.</p>
+<p>In round 2, participants see the evidence and the others’ arguments and answer the same question again. This shows us who agrees that the situation exists after seeing the evidence. We need both answers because experts do not know about an emerging issue at first and, when they learn of it, they usually dismiss it (Dator 2018, 8).</p>
+<p>At the end, the team classifies each situation as an emerging issue or a trend. It takes into account the definitions, what the data show and the responses from the two rounds (the Methodology&amp;Interpretation tab). The team then decides what to recommend, based on the responses from round 2.</p>
+</div></section>
+<ol class="road" id="en-road" aria-label="Stages of the process"></ol>
+
+<section class="band pale"><div class="in">
+<h2>Decisions</h2>
+<p>The decisions below have not been made yet. Each must be made before the stage it is listed under.</p>
+<div id="en-dec"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Who takes part</h2>
+<p>The participants are people from the four groups described in the Concepts tab: public institutions, international organisations, RLOs (refugee-led organizations) and CLOs (community-led organizations), and academia.</p>
+</div></section>
+</div>
+<div id="en-concepte" role="tabpanel" aria-labelledby="t-concepte" lang="en" hidden>
+<section class="band"><div class="in txt">
+<h2>Emergence</h2>
+<p>Something rises and comes into view. This is emergence. When immediate action is needed, we speak of an emergency. Emergence does not demand a reaction as strongly as an emergency does (Perlman 2015, 45).</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2>Why “emerging issue”</h2>
+<p>In the Romanian version of the project, <em>issue</em> is translated as <span lang="ro">„problematică”</span>. An issue grows in three stages, and if we draw its growth, the line is shaped like the letter S. Dator takes this curve from Molitor and names the stages as follows (Dator 2018, 6):</p>
+<ol>
+<li>It appears and grows slowly: <strong>emerging issue</strong>.</li>
+<li>It grows rapidly: <strong>trend</strong>.</li>
+<li>It has matured: <strong>problem/opportunity</strong>.</li>
+</ol>
+<figure style="margin:0;max-width:560px">
+<svg viewBox="0 0 400 282" width="100%" style="display:block;height:auto;font-family:inherit" role="img" aria-labelledby="scurba-t-en scurba-d-en">
+<title id="scurba-t-en">How an issue grows, in three stages</title>
+<desc id="scurba-d-en">S-shaped curve. The horizontal axis is time, the vertical axis is the maturity of the issue. At first the curve rises slowly: emerging issue. Then it rises rapidly: trend. Finally it reaches a plateau: problem or opportunity.</desc>
+<defs><marker id="scurba-s-en" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" style="fill:var(--soft)"/></marker></defs>
+<polyline points="30,10 30,206 394,206" marker-start="url(#scurba-s-en)" marker-end="url(#scurba-s-en)" style="fill:none;stroke:var(--soft);stroke-width:1.5"/>
+<path d="M31 196C88 194 122 186 150 162C187 130 226 82 268 58C294 43 338 39 384 38" style="fill:none;stroke:var(--ink);stroke-width:3"/>
+<text x="90" y="226" text-anchor="middle" style="fill:var(--mark);font-size:15px;font-weight:600">emerging<tspan x="90" dy="16">issue</tspan></text>
+<text x="90" y="259" text-anchor="middle" style="fill:var(--soft);font-size:14px">grows slowly</text>
+<text x="209" y="226" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:600">trend</text>
+<text x="209" y="243" text-anchor="middle" style="fill:var(--soft);font-size:14px">grows rapidly</text>
+<text x="331" y="226" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:600">problem or<tspan x="331" dy="16">opportunity</tspan></text>
+<text x="331" y="259" text-anchor="middle" style="fill:var(--soft);font-size:14px">has matured</text>
+<text x="394" y="278" text-anchor="end" style="fill:var(--soft);font-size:14px">Time</text>
+<text transform="translate(18 108) rotate(-90)" text-anchor="middle" style="fill:var(--soft);font-size:14px">Maturity of the issue</text>
+</svg>
+<figcaption style="font-size:14px;color:var(--soft);margin-top:10px">The S-curve of an issue. S shape: Molitor 1977, 6. Stages: Dator 2018, 6, after Molitor. Axes: Lum 2015, cited in Dujardin 2021, 184. The curve is schematic: it does not represent data.</figcaption>
+</figure>
+<p>Once established, the same state of affairs can be an opportunity for some and a problem for others (Dujardin 2021, 180). The names of the stages on the curve are Dator’s. When we classify a situation as a trend, we use the definition in the Inputs for the Delphi tab: a quantity or change that moves incrementally in a specific direction over a long period of time.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2>Why emerging issues matter for policy</h2>
+<p>Dujardin writes that emerging issues that contradict the status quo may never come to full fruition, but they may just as well grow and move along the S-curve, becoming trends and, perhaps one day, problems or opportunities (2021, 180). He describes a cyclic process in which emerging issues move up the curve, develop into problems or opportunities and replace the former ones (2021, 183). The process should not necessarily be seen as fluid and continuous: Dujardin likens it to “punctuated equilibrium”, in which long periods of stability alternate with rapid shifts (2021, 184). Dator describes the same cycle: after the plateau of maturity, the problem or opportunity may die out entirely or decline, and the cycle begins again at some point (Dator 2018, 6).</p>
+<p>Many of those who study the future try to find what may later become trends at the earliest stage, as emerging issues, while they are still weak, obscure and fragile. They assess how these might grow and whether their growth should be encouraged, discouraged or ignored (Dator 2005, 205, cited in Hiltunen 2008, 23).</p>
+<p>Decision-makers deal almost exclusively with current problems and opportunities, which are already mature (Dator 2018, 6). Trends and emerging issues are identified so that decision-makers can deal with them before they become fully mature problems or opportunities (Dator 2018, 6).</p>
+<p>For Dator, the existence of an emerging issue and, even more so, its future course are very uncertain. This is exactly why it should matter to decision-makers: the aim is to identify what may become a problem or an opportunity even before it becomes a trend, while it is still an emerging issue, uncertain but possibly still malleable (Dator 2018, 7). Some emerging issues turn out to be ridiculous, but others become extremely important. Had they been taken seriously when first identified, decision-makers could have taken advantage of them or tried to stop them at the initial stage, when they were undeveloped. Otherwise, they end up dealing with them when they are fully developed, mature and strong (Dator 2018, 8).</p>
+<p>Molitor writes about public policy. Generally, about ten years pass before enough interest and pressure build up behind an issue to force the government to act (Molitor 1977, 6). Organisations that understand how public policies arise and develop should be able to foresee the changes and respond to them. In this way, change can be accommodated with minimal disruption (Molitor 1977, 5).</p>
+<p>For Mazri, weak signals, when correctly detected, cross-analysed and interpreted in their context, can provide very valuable insights into the risks and opportunities that may appear in the future (2017, 2063). Policymakers should study how they can adapt their strategies to several possible futures, either to stop the risk from emerging or to seize opportunities (Mazri 2017, 2063).</p>
+<p>From this we infer two things for our recommendations. First, the recommendation depends on how we have classified the situation: for a situation classified as an emerging issue there is still time, so we can recommend anticipation, in Molitor’s sense, described below. For a situation classified as a trend, the change is already under way, so the recommendation concerns the response to it. Second, there are two possible gains: what would become a problem can be stopped, and what would become an opportunity can be used.</p>
+<p>The authors cited in this section define anticipation as follows. For Dujardin, after Inayatullah, anticipating means looking at future possibilities and opportunities based on the possible developments of present-day issues (2021, 181). Mazri writes about anticipation-based approaches, through which the mechanisms that may lead to surprises are detected, prevented or used (2017, 2058). For Amanatidou et al., horizon scanning helps policy-makers to anticipate emerging issues better and earlier (2012, 209). Molitor writes about the skill to anticipate change and adapt to it (1977, 5). For him, an anticipatory approach to changes would lessen or avoid their costs, would make it possible to prepare or develop alternative products or procedures with ample lead time, and would allow resources to be used more astutely (1977, 13). We will operate with Molitor’s sense.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2>The three forms of emergence</h2>
+<p>Emergence has three forms. Mazri describes them for risks, and we use them for issues (Mazri 2017, 2059–60):</p>
+<ul>
+<li>The situation has changed, even if no one notices: <strong>ontological emergence</strong>.</li>
+<li>There is enough scientific evidence for the change to be recognised: <strong>epistemological emergence</strong>.</li>
+<li>Decision-makers officially recognise that they have to deal with it: <strong>societal emergence</strong>.</li>
+</ul>
+<p>An issue can go through one of these forms, two or all of them, and the order is not fixed (Mazri 2017, 2060).</p>
+<p>For Perlman, emergence means that something becomes visible (2015, 45). For Mazri, ontological emergence can remain hidden (2017, 2059). We keep both, so a situation can change before anyone sees it.</p>
+<p>An issue becomes visible gradually. At first, only one or two people, probably marginal ones, know about it, and most experts are unaware of it (Dator 2018, 8). When it becomes a trend, there is already data about it and some experts are tracking it (Dator 2018, 7–8). When it becomes a problem or an opportunity, everyone knows about it and institutions deal with it (Dator 2018, 8). The three forms and the S-curve have one point in common: for both authors, “emerging” names an early stage. For Mazri, emerging risks are risks at an early stage of their life cycle rather than a specific type of risk (2017, 2059). For Dator, the emerging issue is the first stage of the curve (2018, 6). Beyond this point, the two differ. The stages of the curve follow one another. The forms have no fixed order: societal emergence does not necessarily follow the other two (Mazri 2017, 2060). This is why we do not place the forms on the curve as stages. Mazri combines the three forms into four states that a risk may go through until its full emergence. He calls them states rather than steps, because steps would suggest linearity, which he rejects (2017, 2060). His scheme is in the table below.</p>
+<table class="mz">
+<caption>States that a risk may go through during its emergence process. After Mazri 2017, 2061, Table II; the main features are summarised.</caption>
+<thead><tr><th scope="col">State</th><th scope="col">Ontological emergence</th><th scope="col">Epistemological emergence</th><th scope="col">Societal emergence</th><th scope="col">Main features</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hidden risks</th><td>yes</td><td></td><td></td><td>Combinations of activities and stakes that generate negative consequences have evolved, or new ones have appeared. Scientific and policy-making communities have paid very little or no attention to this.</td></tr>
+<tr><th scope="row">Scientific controversies</th><td>yes</td><td>yes</td><td></td><td>The scientific community suspects new or underestimated risks, on the basis of studies showing signals of negative effects that require confirmation. Policymakers find new risk policies unnecessary.</td></tr>
+<tr><th scope="row">Societal engagement</th><td>yes</td><td></td><td>yes</td><td>Knowledge has not advanced, but the perception of risks has changed. Tolerance for long-standing uncertainties is lowering, which requires political action.</td></tr>
+<tr><th scope="row">Fully emerged risk</th><td>yes</td><td>yes</td><td>yes</td><td>Scientific and policymaker communities agree on the need for new risk policies or for adapting the existing ones.</td></tr>
+</tbody>
+</table>
+<p>A change can remain hidden for several reasons: scientific knowledge does not allow us to see it, people and organisations do not recognise its signals or do not interpret them correctly, or its effects have not appeared or have not been observed (Mazri 2017, 2059). We infer that an issue becomes visible when evidence appears, when someone recognises its signals or when its effects are seen.</p>
+<p>For societal emergence, we can look at the formal agenda of institutions. In the mapping and in the project’s literature review, we found several relevant documents:</p>
+<ul style="margin-top:10px">
+<li>the national strategy on immigration, for 2021–2024;</li>
+<li>two reports by the Government of Romania on refugees from Ukraine, from 2022 and 2025;</li>
+<li>the regional refugee response plans coordinated by UNHCR, for 2022–2026;</li>
+<li>the operational plans of the European Union Agency for Asylum (EUAA) for Romania, for 2023–2026.</li>
+</ul>
+<p>When problems are complex, public institutions can collaborate with companies, non-profit organisations and citizens. This form of governance is called New Public Governance (Krogh and Triantafillou 2024, 3041). Collaboration can mean, for example, a network of organisations, the involvement of stakeholders, or negotiated decisions (Krogh and Triantafillou 2024, 3042). We believe that an issue can be dealt with through such a collaboration without appearing in a national strategy. We do not know what other forms of integration, of the New Public Governance type, are on the institutional agenda. This is a gap we can explore in the exercise. A form of collaboration can enter the exercise in two ways: the team writes a statement based on a situation found in the documents, or a participant adds it in round 1. The responses show only who agrees that it exists. Whether it is on an institution’s agenda shows in that institution’s documents.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2>Experts and emerging issues</h2>
+<p>Experts are a good source for trends in their own field. Most experts do not know about an issue in its early stage, and when they hear about it, they usually dismiss it. If most people agree with it, the issue is no longer emerging: it has become a trend, a problem or an opportunity (Dator 2018, 8).</p>
+<p>It therefore matters who is on the panel. We distinguish two kinds of panel:</p>
+<ul>
+<li><strong>Expert-only panel.</strong> Participants form a homogeneous group of experts. This is how the Delphi began: it dealt with technical topics and sought consensus among homogeneous groups of experts (Turoff 2002, 80). From what Dator writes we infer two consequences, which he does not discuss. Such a panel may name mostly trends. And if experts agree on an issue, their agreement does not show that it is emerging.</li>
+<li><strong>Panel from different groups.</strong> Participants know the same topic from different perspectives. A study on mental health care had 11 panels, among them patients, carers, general practitioners and psychiatrists. Agreement was high within each panel, but the panels rated the same indicators differently (Campbell et al. 2004, 432). We infer that such a panel may also show an issue that only participants from one group notice.</li>
+</ul>
+<p><strong>For emerging issues, the panel from different groups is probably more suitable.</strong> At first, only one or two people, probably marginal ones, know about such an issue, and most experts are unaware of it (Dator 2018, 8). A panel from different groups can also include people from outside the circle of experts, so it is more likely to find out about the issue. For trends, subject-matter experts are a good source (Dator 2018, 8).</p>
+<p>Participants come from organisations that we assigned to four groups.</p>
+<p>We expect participants from each group to bring different kinds of issues:</p>
+<ul>
+<li><strong>RLOs and CLOs:</strong> what refugees experience. These are the participants from whom we most expect to learn about an issue that the others do not know yet. For Molitor, those affected by a problem appear early among those who support change, alongside innovators and a few experts (Molitor 1977, 8, 10).</li>
+<li><strong>Public institutions:</strong> what reaches their services and what is already on the agenda.</li>
+<li><strong>International organisations:</strong> what they see in their assessments and in other countries.</li>
+<li><strong>Academia:</strong> what research shows and where it is missing.</li>
+</ul>
+<p>The exercise will show how far the responses match our expectation.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2 id="en-acord">From agreement and disagreement in Delphi to recommendations</h2>
+<p>The proposed panel is made up of participants from four groups: RLOs and CLOs, public institutions, international organisations, and academia. Participants from each group have a different perspective on refugees, their situation and their integration, so they may judge the same issue differently. This is why we are interested both in where participants from the four groups agree and in where they do not.</p>
+<p>The Policy Delphi, a variant of the Delphi used for public policy, looks for both: points of agreement and points of disagreement (de Loë et al. 2016, 84). For Turoff, the method seeks the strongest possible opposing views on how a policy issue could be resolved (Turoff 2002, 80). We do not ask for solutions. We compare views about issues.</p>
+<p>For Turoff, participants vote on four scales, each with four points (Turoff 2002, 86–87). They judge solutions by how desirable and how feasible they are, and arguments by importance and confidence. Importance means priority: “very important” is a first-order priority, and an “unimportant” item should be dropped from the discussion. Confidence shows how certain the participant is that an argument or a premise is true. Its points are “certain”, “reliable”, “risky” and “unreliable”.</p>
+<p>From these votes, Turoff builds a ranking. After the second round, the solutions are reordered by desirability and the arguments for each solution by importance, using the average vote (Turoff 2002, 88).</p>
+<p>We propose an alternative analysis. We ask participants whether, as far as they know, a situation exists, and what arguments they have. We do not ask how important the situation is, so the results do not show an order of priorities.</p>
+<p>Ontological emergence can remain hidden (Mazri 2017, 2059). A situation may therefore exist even if no participant agrees that it exists. In the panel, participants from public institutions are expected to give only their own opinion, so their response is not an official recognition (Mazri 2017, 2060).</p>
+<p>Experts may disagree because they use different sources or because the evidence is uncertain (Kattirtzi and Winskel 2020, manuscript, 5).</p>
+<p>We keep one rule for the process:</p>
+<ul>
+<li><strong>We ask each participant for their arguments, even when participants from all groups agree.</strong> People can reach similar conclusions for different reasons (Tapio 2003, 98, cited in Kattirtzi and Winskel 2020, manuscript, 4).</li>
+</ul>
+</div></section>
+</div>
+<div id="en-inputuri" role="tabpanel" aria-labelledby="t-inputuri" lang="en" hidden>
+<section class="band"><div class="in txt">
+<h2>Inputs for the Delphi</h2>
+<p>The final report complements the literature review and the mapping. The statements we give participants in round 1 are based on these documents. Participants’ answers show who agrees that the situation exists and with what arguments. They do not prove that the situation exists.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2>Weak signals and trends</h2>
+<h3>1. What they are</h3>
+<p>The team reads the literature review and the mapping documents and finds in them passages about changes. Some passages rest on one or two observations: the share of those working remotely for companies in other countries was 3% in 2024 and 8% in 2025 (UNHCR 2025, 40). Others rest on data from several years: the share of refugees who work rose at every measurement, from 2022 to 2025 (UNHCR 2025, 39). We classify the situations described in the former as weak signals and those described in the latter as trends.</p>
+<p><strong>A weak signal</strong> is a sign that a disruptive change could be underway (Policy Horizons Canada 2024, module 3, slide 6). Something different is starting to happen and could have a disruptive effect on the system under study (slide 4). We do not yet know whether the change will continue, which is why the signal is “weak”.</p>
+<p><strong>Trends</strong> are quantities or changes that move incrementally in a specific direction over a long period of time (Hines and Bishop 2013, 42).</p>
+<p>The difference between them is the degree of uncertainty. Trends are the stronger signals of change, while the development of weak signals is more uncertain (Hines and Bishop 2013, 37).</p>
+<h3>2. How we classify a situation from a text</h3>
+<p><strong>A weak signal</strong> is established in two steps.</p>
+<ol>
+<li><em>We look for the observations.</em> We find one or two incidents or data points indicating that a change could be starting or underway (Policy Horizons Canada 2024, module 3, slide 6).</li>
+<li><em>We compare them with what we already know.</em> We decide whether we can attach the information to an existing but changing trend, phenomenon, etc. If we can, the information strengthens our understanding of what we already knew was changing. If we cannot, we classify it as a weak signal, and we may need to change our understanding of the topic (Kuosa 2010, 46).</li>
+</ol>
+<p><strong>A trend</strong> is established through two questions.</p>
+<ol>
+<li><em>Does it have a direction?</em> We can say “more” or “less”, “increasing” or “decreasing” about it (Hines and Bishop 2013, 42).</li>
+<li><em>How much data do we have?</em> A significant trend has a lot of data to support it (Policy Horizons Canada 2024, module 3, slide 12). This is why we record all the measurements we find, with the year of each, including those that contradict the trend.</li>
+</ol>
+<h3>3. What conditions we use to select them</h3>
+<p>The team will classify more situations as weak signals and as trends than fit in the questionnaire. We select them by different conditions, because a weak signal brings something new, while a trend may already be known.</p>
+<p><strong>A weak signal</strong> is useful if we answer “yes” to four questions (Policy Horizons Canada 2024, module 3, slide 7):</p>
+<ul>
+<li><strong>Is it significant?</strong> It could cause significant, disruptive change in the system. The change may be very large in a single domain or may have consequences in several domains.</li>
+<li><strong>Is it novel?</strong> It is new to the audience of the study or has not been factored into their thinking yet.</li>
+<li><strong>Is it plausible?</strong> It is possible to describe one or more pathways through which it could change the system.</li>
+<li><strong>Is it timely?</strong> It is likely to occur within the timeframe of the study.</li>
+</ul>
+<p><strong>A trend</strong> is selected if it is relevant for the future but has not been sufficiently taken into consideration by policy and society thus far (Amanatidou et al. 2012, 215). The reason is that society perceives topics related to migration and refugees differently from what the data show. This is our starting premise; we have not yet checked it against a source. Amanatidou et al. use the condition for issues that are already known but can still be considered emerging. We use it for trends, because they too may already be known.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2>Examples</h2>The examples show the steps, from the passage in the document to the questionnaire item. Not all conditions have an answer, and the project team selects the weak signals and trends for the questionnaire.
+<h3>Example 1. Weak signal: remote work for companies in other countries</h3>
+<p><strong>The passage in the document.</strong> The share of those working remotely for organisations in other countries “has increased from 3% in 2024 to 8%” (UNHCR 2025, 40). “Other countries” means neither Romania nor Ukraine. In 2025, the percentage is calculated for 455 respondents who work.</p>
+<p><strong>How we classify it</strong></p>
+<ul>
+<li><strong>Do we have one or two data points indicating a change?</strong> Yes, two: 2024 and 2025.</li>
+<li><strong>Can we attach it to an existing trend?</strong> The closest one is the trend in example 2: more and more refugees work. In our view, we cannot attach it, because the trend shows how many refugees work, while the information here shows which companies they work for. We therefore classify it as a weak signal.</li>
+</ul>
+<p><strong>The conditions</strong></p>
+<table class="ex"><thead><tr><th scope="col">Condition</th><th scope="col">Answer</th></tr></thead><tbody>
+<tr><td data-l="Condition">Significant</td><td data-l="Answer">In our view, it is: integration may work better when refugees have an employer in Romania than when they work remotely for companies in other countries.</td></tr>
+<tr><td data-l="Condition">Novel</td><td data-l="Answer">Probably. In the abstracts we read, we found a single study on remote work (Rosca and Goktas 2026), and it analyses job offers. Round 1 shows whether participants know about the situation.</td></tr>
+<tr><td data-l="Condition">Plausible</td><td data-l="Answer">Yes. The report describes a possible pathway: income that depends less on the local labour market and on the Romanian language (p. 40).</td></tr>
+<tr><td data-l="Condition">Timely</td><td data-l="Answer">We cannot answer: the time horizon has not been decided.</td></tr>
+</tbody></table>
+<p><strong>The item, round 1</strong> (without evidence)</p>
+<blockquote><p>“In 2025, a larger share of employed refugees from Ukraine than in 2024 worked remotely from Romania for companies in countries other than Romania and Ukraine.”</p><p>a) As far as you know, does this situation exist? (yes, no, I don’t know) b) What arguments do you have?</p></blockquote>
+<p><strong>The item, round 2:</strong> the same statement and the same questions, with the arguments from round 1, without names, and with the evidence: “3% in 2024, 8% in 2025 (UNHCR 2025, 40)”.</p>
+<h3>Example 2. Trend: more and more refugees work</h3>
+<p><strong>The passage in the document.</strong> The employment situation “shows a consistent upward trajectory” (UNHCR 2025, 38). The share of those who work, among refugees of working age, is 14% in 2022, 32% in 2023, 43% in 2024 and 51% in 2025 (p. 39).</p>
+<p><strong>How we classify it</strong></p>
+<ul>
+<li><strong>Can we say “increasing” or “decreasing”?</strong> Yes, it increases from each year to the next.</li>
+<li><strong>Does it have a lot of data to support it?</strong> It has four annual measurements. In our view, they are enough for an example, although four years is short for “a long period of time”.</li>
+<li><strong>We also record the data that contradict it.</strong> Another survey in the literature review finds only 21.7% employed, out of 399 respondents (Teodorescu et al. 2025). It uses a convenience sample, and the questionnaire was distributed between 19 July 2024 and 15 March 2025 (p. 5). The figure does not refute the increase, but we show it in round 2.</li>
+</ul>
+<p><strong>The condition</strong></p>
+<ul>
+<li><strong>Is it relevant for the future?</strong> In our view, it is, because how much support refugees still need depends on work.</li>
+<li><strong>Has society taken it sufficiently into consideration?</strong> We have not checked this directly. One indirect indication, about how refugees are perceived, not about their work: an article shows that disinformation in Romania presents the temporary protection of Ukrainian refugees as preferential treatment (Tătar 2026, 237).</li>
+<li><strong>Has policy taken it sufficiently into consideration?</strong> We have not checked. The condition is checked against the documents on the institutions’ agenda, listed in the Concepts tab.</li>
+</ul>
+<p><strong>The item, round 1</strong> (without evidence)</p>
+<blockquote><p>“Since 2022, a growing share of the refugees from Ukraine of working age who live in Romania are employed.”</p><p>a) As far as you know, does this situation exist? (yes, no, I don’t know) b) What arguments do you have?</p></blockquote>
+<p><strong>The item, round 2:</strong> the same statement and the same questions, with the arguments from round 1 and with both pieces of evidence: the series 14%, 32%, 43%, 51% and the figure of 21.7%.</p>
+</div></section>
+</div>
+<div id="en-metodologie" role="tabpanel" aria-labelledby="t-metodologie" lang="en" hidden>
+<section class="band"><div class="in txt">
+<h2>Which method we use</h2>
+<p>Participants from a single group may see a situation that the others do not know about. This is why we want to find out both where participants agree and where they do not. The Delphi variant that looks for opposing views is called the Policy Delphi, and consensus is not its main aim (Turoff 2002, 80).</p>
+<p>Participants respond online, in two rounds. For each statement they tell us two things:</p>
+<ul>
+<li>whether, as far as they know, the situation exists: “yes”, “no” or “I don’t know”;</li>
+<li>what arguments they have.</li>
+</ul>
+<p>In the first round, participants do not see our evidence, so that we find out what they know. In the second, they see the evidence and the others’ arguments and respond again. The stages are in the Process tab.</p>
+<p>We ask for arguments in both rounds. Two people can give the same response for very different reasons, and the reasons can tell us more than the response. This is why some researchers ask Policy Delphi participants to explain their responses (de Loë et al. 2016, 84). Dalkey and Helmer did the same: their questions sought to bring out the reasoning behind the response (1963, 458).</p>
+<p>A change can also have different reasons. A participant may be convinced by an argument, may reconsider after having had time to think, or may follow the majority, which influences participants even when it is wrong (Bolger et al. 2011, 1679). Fish et al. asked participants in three Delphi studies why they had changed their score. Most often, they said that they had had time to reflect or that they had put themselves in someone else’s place (2020, 122). The explanations help us tell the reasons apart, but they have a limit: participants say why they believe they changed, and their answer may be influenced by what they think researchers want to hear (Fish et al. 2020, 127). This is why we do not ask a separate question about the change of response: we read the arguments from the second round.</p>
+<p>In Delphi studies that seek consensus, participants revise their response or say why they remain outside the consensus (Pfeiffer 1968, 152, cited in Hsu and Sandford 2007, 3). Consensus is not our main aim, so we ask everyone for arguments, whatever their response.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2>How we aggregate the responses</h2>
+<p>For each statement we take two steps, in the order described by Turoff (2002, 88): we first look at everyone’s responses, then check whether the differences come from the participants’ groups.</p>
+<ol>
+<li><strong>We aggregate across all participants.</strong> We calculate how many of those who responded agree that the situation exists.</li>
+<li><strong>We compare the groups.</strong> We calculate what share of the participants in each group agrees that the situation exists.</li>
+</ol>
+<p>We take the second step for all statements, however many participants agree that the situation exists. Otherwise, the total may hide the responses of the participants from an entire group.</p>
+<h3>Who else has aggregated responses this way</h3>
+<p>Among the studies we read, we did not find one that takes all our steps. Other authors have, however, taken them separately:</p>
+<ul>
+<li><strong>The total and the groups.</strong> Blom-Ham et al. had a panel made up of three groups: persons with lived experience, emergency care professionals and academics. They calculated the percentage of agreement for the whole panel and in each group, in every round (2026, 4, 7). Unlike us, they worked with a threshold, of 75%.</li>
+<li><strong>The differences between groups.</strong> Campbell et al. compared 11 panels two by two, including patients, carers and general practitioners, but they measured the agreement between them with a statistical coefficient, Cohen’s kappa (2004, 430).</li>
+<li><strong>The differences between rounds.</strong> Kattirtzi and Winskel counted, for each statement, how many participants changed their response in the second round. For the statements on the heating of buildings, fewer than 20% did (2020, manuscript, 16).</li>
+</ul>
+<h3>The number of responses, without a threshold</h3>
+<p>We work without a threshold, that is, without a percentage above which we would say that there is agreement. Turoff asks that the summary show on which statements the responses are polarised and on which they are spread across the whole scale (2002, 88). Atzeni et al. carried out a two-round Policy Delphi without setting a threshold in advance, in order to show both agreement and disagreement (2026). We present the number of responses, without saying “most” or “few”.</p>
+<h3>The quantitative alternative</h3>
+<p>The threshold differs from one Delphi study to another. In a review of 100 studies, the most frequent definition of consensus was percent agreement, used in 25 of them. The median threshold was 75%, and thresholds ranged from 50% to 97% (Diamond et al. 2014, cited in Drumm et al. 2022, 2233).</p>
+<h3>The responses by group, next to the total</h3>
+<p>The groups may differ in size. If we simply counted the responses, the participants from the large groups would influence the result more. This is why we show, next to the total, how many participants agree that the situation exists, in each group. When the total and the responses by group lead to different conclusions, we say so and read the arguments of the participants from each group.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2 id="en-configuratii">Analysis of the first round</h2>
+<h3>What we collect in round 1 and what we send to the second round</h3>
+<p>In round 1, participants receive the statements, without the evidence. From each participant we collect three things. The first is the answer, for each statement, to the question “As far as you know, does this situation exist?”: “yes”, “no” or “I don’t know”. The second is the arguments for the answer. The third is the situations the participant has seen in the last year that are not among the statements. Of these, in the second round we send two: the arguments, without names and without the group they come from, and new statements, written from the added situations. Each participant also sees their own answer from round 1. We do not send how many participants answered “yes”, “no” or “I don’t know”, so as not to influence their response; we use the figures in the final analysis. To what we collected we add, in the second round, the evidence. The statements from round 1 stay unchanged; if one was understood differently, we add an explanation to it.</p>
+<p>“Agreement” means that participants answer “yes”: as far as they know, the situation exists. “Disagreement” means that some answer “yes” and others “no”. We count the “I don’t know” answers separately: they show who does not know about the situation, while “no” shows who disputes it. Only round 1 shows who knows about the situation: after it, all participants have learned about it from the questions.</p>
+<h3>What the arguments from round 1 are for</h3>
+<p>In round 1 we also ask each participant for arguments, because a “yes” or a “no” does not tell us three things. First, whether participants understood the statement in the same way. Two participants can answer “no” to statements they understood differently, and then we draw no conclusion from their responses. Second, what we recommend when the disagreement remains. If participants rely on different sources, we bring the evidence together; if the evidence is uncertain, we recommend new studies (Kattirtzi and Winskel 2020, manuscript, 5). Third, what information participants have that we do not. If a participant disputes a trend with good arguments, we check the data again and we may enrich the evidence base.</p>
+<p>For the final analysis we also keep each participant’s response from round 1, to compare it with the one from the second round.</p>
+<p>The responses show who agrees that the situation exists. Whether it exists and whether the evidence converges, we learn from the documents. We decide what to recommend after the second round, using <a href="#en-recomandari">the table below</a>.</p>
+<p>If participants dispute with good arguments a situation classified as a trend, we will check the data again. If the data no longer support the trend, we will classify the situation again, following the steps in the Inputs for the Delphi tab. In the report, trends will appear separately from emerging issues.</p>
+</div></section>
+<section class="band pale"><div class="in txt">
+<h2 id="en-intre-runde">Between the two rounds: how we read the responses and classify the situations</h2>
+<p>“Agreement” means that participants agree that the situation exists. The evidence converges when measurements from different years or different sources show the same change. When the evidence does not converge, we distinguish two cases. If participants from at least one group agree that the situation exists, or if a few participants from different groups agree, we classify it as an emerging issue in its ontological form. The epistemological form is missing, because we do not have enough evidence for the change to be recognised (Mazri 2017, 2059–60); we call this lack an evidence gap. We cannot establish the societal form from the responses: in the panel participants only give their opinion, so their agreement is not official recognition (Mazri 2017, 2060). Otherwise, the situation remains classified as a weak signal.</p>
+<p>At first, an emerging issue is hardly known. Only one or two people, probably marginal, have heard of it; most experts are unaware of it, and when they learn about it, they usually dismiss it (Dator 2018, 8). Dator uses this dismissal as a test: if most people agree with an issue, it is no longer emerging, because it has become a trend, a problem or an opportunity (2018, 8). So for an emerging issue we expect few participants to agree that the situation exists. In the responses, we operationalise this expectation in two ways: predominant agreement in a single group, or a small but significant number of participants who agree, from different groups. Two invented examples, with five participants from each group. The first: all five participants from RLOs and CLOs agree and none from the other groups, that is, 5 of 20. The second: one participant each from public institutions, international organisations and RLOs and CLOs agrees, that is, 3 of 20.</p>
+<p>If the evidence converges towards a trend, the classification is a trend in all rows of the second-round table. The row changes only the recommendation.</p>
+<p>We work without a threshold. If some participants in a group still do not agree that the situation exists, the report shows how many they are and what arguments they have, next to the recommendation. If participants from all groups agree that the situation exists only in the second round, the report shows what arguments they gave in the second round. The recommendations follow the classification (the Concepts tab). For a trend, the change is already under way, so the recommendation concerns the response to it. We recommend addressing it in partnership when participants from all groups agree that the situation exists. When they do not, we first recommend research and communication, so that the topic reaches the societal level, at which interventions are possible. For an emerging issue we recommend two things. The first is research, because the evidence is missing. The second is anticipation. Horizon scanning helps policy-makers to anticipate emerging issues better and earlier (Amanatidou et al. 2012, 209). In Molitor, the anticipatory approach enables a company to prepare or develop alternative products or procedures with ample lead time and to use its resources better (1977, 13). The organisations in our groups do not make products. We translate the concept for them: anticipation means attention to alternative interventions, procedures and policies, preparing them with ample lead time and piloting them. For a weak signal we recommend monitoring: weak signals, when correctly detected, compared with one another and interpreted in their context, can give information about the risks and opportunities that may arise (Mazri 2017, 2063).</p>
+<p>We compare how many participants agree that the situation exists in round 1 and in the second round, in each group. As evidence is built up, a signal becomes more accepted and recognised (Amanatidou et al. 2012, 215). When more participants agree in the second round than in round 1, the situation becomes more visible in the exercise. We then expect that, as evidence appears, we will classify it as an emerging issue. But once the evidence has built up, the signal is no longer novel, and the ability to prevent negative impacts may be lost (215). This is why we recommend increased attention and monitoring, before the evidence converges. If participants give no arguments, we report only the increase, because they may have followed the majority (Makkonen et al. 2016, 62). Herbert-Read et al. also compared the assessments made in different rounds (2022, manuscript, 24–27).</p>
+<p>Participants respond only once, in the second round, to the statements based on the situations they added. We aggregate them in the same way but report them separately. Because they have a single response, we read them in part 1 of the table by the second round only: in the second row if participants from all groups agree and in the third or fourth row if only some agree. We use the column “The evidence does not converge”, until we find evidence.</p>
+</div></section>
+<section class="band"><div class="in txt">
+<h2>What the second round adds</h2>
+<p>The second round shows how participants respond after seeing the evidence associated with the issue presented in the first round. We compare their responses in the two rounds. After each round we have, for each statement, a configuration: which groups the participants who agree that the situation exists come from. We expect several configurations: agreement in all groups; agreement in all groups except one; agreement in some groups but not in others; predominant agreement in a single group; a small but significant number of participants who agree, from different groups; disagreement inside each group. From one round to the next the responses can change, and we call this change a dynamic. We anticipate two dynamics, agreement grows or the responses stay the same, and we interpret them as follows:</p>
+<ul>
+<li><strong>More participants agree that the situation exists.</strong> A participant can move from “no” or “I don’t know” to “yes” for two reasons, and their arguments show which one it is. The first reason is the evidence: if their arguments refer to it, they probably did not know it in round 1. The second reason is the other participants. In the studies cited by Makkonen et al., participants in the minority changed their response towards that of the majority, whether or not the majority was right (2016, 62). This is why, if the participant gives no argument, they may have followed the majority. In our exercise, participants do not see how many answered “yes”, so they can only infer the majority from the others’ arguments.</li>
+<li><strong>The responses do not change.</strong> There are two cases. Participants who agreed in round 1 still agree: the evidence did not change their response. Participants who did not agree still disagree after seeing the evidence. In the second case, if the evidence converges, the situation remains classified as a trend, however many participants agree. The report presents the evidence next to the arguments of the participants who do not agree.</li>
+<li><strong>Fewer participants agree that the situation exists.</strong> This dynamic is not one of the two: we do not expect it to happen, because we have not found it in the literature.</li>
+</ul>
+<h3 id="en-recomandari">Round 2: what we conclude and what we recommend</h3>
+<p>We classify and recommend after the second round, because only then have participants seen the evidence and the arguments of the others. The table has two parts, because it answers two different questions: how we classify a situation and what we recommend, and where the disagreement lies.</p>
+<p>We recommend addressing an issue in partnership only when participants from all groups agree that the situation exists and we have evidence. We recommend dialogue and forms of partnership between groups also when they still disagree. The other recommendations in the table and the “What it means” column are our own interpretations.</p>
+<p>Before reading the table, we check in the arguments whether participants understood the statement in the same way. If they understood it differently, we draw no conclusion from their responses. We report the different understandings and keep the classification based on the evidence, without a recommendation.</p>
+<p><strong>Part 1. How we classify a situation and what we recommend.</strong> Each situation is read from a single row.</p>
+<table>
+<thead><tr><th>What the two rounds show</th><th>The evidence converges</th><th>The evidence does not converge</th></tr></thead>
+<tbody>
+<tr><td data-l="What the two rounds show"><p><strong>Agreement in all groups, in both rounds</strong></p></td><td data-l="The evidence converges"><p><strong>Trend</strong>: address it in partnership, as a response to a change already under way.</p></td><td data-l="The evidence does not converge"><p><strong>Emerging issue, in its ontological form</strong>. The epistemological form is missing: evidence gap. We recommend research and anticipation: preparing alternative interventions, procedures and policies with ample lead time and piloting them.</p></td></tr>
+<tr><td data-l="What the two rounds show"><p><strong>Agreement in all groups only in the second round</strong></p></td><td data-l="The evidence converges"><p><strong>Trend that is insufficiently known and insufficiently discussed in society</strong>: research, communication and intervention in partnership.</p></td><td data-l="The evidence does not converge"><p><strong>Emerging issue, in its ontological form.</strong> The epistemological form is missing: evidence gap. We recommend research and anticipation: preparing alternative interventions, procedures and policies with ample lead time and piloting them.</p></td></tr>
+<tr><td data-l="What the two rounds show"><p><strong>Agreement in at least one group, but not in all, or a few participants who agree, from different groups, in the second round</strong></p></td><td data-l="The evidence converges"><p><strong>Trend.</strong> The recommendation depends on where the disagreement lies and is read from part 2. The report shows what arguments participants from each group have.</p></td><td data-l="The evidence does not converge"><p><strong>Emerging issue, in its ontological form.</strong> The epistemological form is missing: evidence gap. We recommend research and anticipation: preparing alternative interventions, procedures and policies with ample lead time and piloting them.</p></td></tr>
+<tr><td data-l="What the two rounds show"><p><strong>Disagreement inside each group, in the second round</strong></p></td><td data-l="The evidence converges"><p><strong>Trend.</strong> The recommendation depends on where the disagreement lies and is read from part 2. The report shows what arguments participants from each group have.</p></td><td data-l="The evidence does not converge"><p><strong>Weak signal</strong>: monitoring.</p></td></tr>
+</tbody>
+</table>
+<p><strong>Part 2. Where the disagreement lies.</strong> This part applies to the third and fourth rows of part 1. Several rows may apply; we then report all of them. If participants from academia do not agree among themselves, we first read the row about academia.</p>
+<table>
+<thead><tr><th>Where the disagreement lies</th><th>What it means</th><th>What we recommend</th></tr></thead>
+<tbody>
+<tr><td data-l="Where the disagreement lies"><p><strong>Between groups, whichever they are</strong></p></td><td data-l="What it means"><p>Participants from one group respond differently from those in another group.</p></td><td data-l="What we recommend"><p>More dialogue between the organisations in those groups and more forms of partnership between them.</p></td></tr>
+<tr><td data-l="Where the disagreement lies"><p><strong>Between participants from academia and those from the other groups</strong></p></td><td data-l="What it means"><p>The evidence and the action seem disconnected.</p></td><td data-l="What we recommend"><p>More dialogue between academia and the other groups and more forms of partnership between them.</p></td></tr>
+<tr><td data-l="Where the disagreement lies"><p><strong>Between participants from public institutions and those from RLOs, CLOs and international organisations</strong></p></td><td data-l="What it means"><p>The policies, the rhetoric and the reality on the ground differ.</p></td><td data-l="What we recommend"><p>More dialogue between these groups and more forms of partnership between them.</p></td></tr>
+<tr><td data-l="Where the disagreement lies"><p><strong>Inside one or more groups</strong></p></td><td data-l="What it means"><p>Group membership does not explain the differences.</p></td><td data-l="What we recommend"><p>Increased attention and more research before action, so that we understand the topic better.</p></td></tr>
+<tr><td data-l="Where the disagreement lies"><p><strong>Inside academia</strong></p></td><td data-l="What it means"><p>The research results are ambiguous or inconclusive. The situation remains a weak signal.</p></td><td data-l="What we recommend"><p>More research.</p></td></tr>
+<tr><td data-l="Where the disagreement lies"><p><strong>Disagreement on many emerging issues, with participants from several groups on each side</strong></p></td><td data-l="What it means"><p>We risk a situation like the one in the Netherlands: a long dispute in which the same information is read by some as failure and by others as success (see below the table).</p></td><td data-l="What we recommend"><p>A dialogue between participants from all four groups.</p></td></tr>
+</tbody>
+</table>
+<p id="en-implicatii-dezacord"><strong>What the disagreement implies.</strong></p>
+<p><strong>When the disagreement is between groups.</strong> Participants have seen the same evidence but still disagree, and participants from one group respond differently from those in another group. When people frame a problem differently, Renn recommends a discussion in which all those concerned take part (2015, sec. 3.4 and 5). Two cases have a meaning of their own. If participants from academia and those from the other groups disagree, the evidence and the action seem disconnected: either researchers see signals that decision-makers do not take into account, or action is taken without new knowledge (Mazri 2017, 2061). If participants from public institutions and those from RLOs, CLOs and international organisations disagree, the policies, the rhetoric and the reality on the ground differ. The second interpretation is proposed by us.</p>
+<p><strong>When the disagreement is generalised.</strong> Participants disagree on many emerging issues, and there are participants from several groups on each side. We then risk a situation like the one in the Netherlands. There, parliament asked for an evaluation of the immigrant integration policy. From the same information, some concluded that the policy had failed completely and others that it had succeeded completely (Scholten and Van Nispen 2008, 202). The researchers who carried out the study concluded that integration had been relatively successful and were supported by a former minister (196, 199). The parties in government decided to keep to their view that the policy had failed, whatever the evaluation concluded (196). From these two passages we infer that there were both researchers and politicians on each side. The parliamentary committee that carried out the evaluation was meant to find a way out of the dispute, but became part of it (194, 202). Such a disagreement may have three consequences:</p>
+<ul>
+<li><strong>The dispute may last a long time.</strong> When people see the problem in different ways, they select and interpret the facts differently, so the facts alone do not bring them closer (184).</li>
+<li><strong>The intervention may fail.</strong> The conflict between ways of seeing the problem is one of the causes of policy failure (185).</li>
+<li><strong>New research may not resolve the dispute.</strong> Efforts to bring the sides closer have led to more and more studies and have often led to a dispute between analyses (185).</li>
+</ul>
+<p>We therefore recommend a dialogue between participants from all four groups. The usual consultation and negotiation do not seem to be enough when people do not see the problem in the same way (185). In the dialogue, each participant says openly how they see the problem, re-examines their own view and puts themselves in the place of the others (Rein and Schön 1994, 176, cited in Scholten and Van Nispen 2008, 185). Renn also recommends that, in such cases, a broad range of people openly discuss arguments, beliefs and values (2015, sec. 3.4).</p>
+<p>If the disagreement is not generalised, we do not know whether this risk exists.</p>
+<p><strong>When the disagreement is inside one or more groups.</strong> Group membership does not explain the differences. We recommend increased attention and more research before action, so that we understand the topic better. When the evidence is uncertain, new studies may be needed (Kattirtzi and Winskel 2020, manuscript, 5).</p>
+<p><strong>When the disagreement is within academia.</strong> Participants from academia do not agree among themselves that the situation exists. We read their disagreement as a sign that the research results are ambiguous or inconclusive. A weak signal is a sign that a disruptive change could be underway (Policy Horizons Canada 2024, module 3, slide 6). We do not yet know whether the change will continue, which is why the signal is “weak”. The difference from a trend is the degree of uncertainty: the development of weak signals is more uncertain (Hines and Bishop 2013, 37). As long as the results are ambiguous, the uncertainty remains, so the situation remains a weak signal. We recommend more research.</p>
+<p><strong>What we do depends on the reason for the disagreement.</strong> We learn it from the arguments (Kattirtzi and Winskel 2020, manuscript, 5):</p>
+<ul>
+<li>participants use different sources: we bring the evidence together;</li>
+<li>the evidence is uncertain: we recommend new studies;</li>
+</ul>
+<p>The consequences of a generalised disagreement are possible, not certain.</p>
+</div></section>
+</div>
+<div id="en-referinte" role="tabpanel" aria-labelledby="t-referinte" lang="en" hidden>
+<section class="band"><div class="in refs">
+<h2>References</h2>
+<p id="en-ref-amanatidou2012">Amanatidou, Effie, Maurits Butter, Vicente Carabias, et al. 2012. “On Concepts and Methods in Horizon Scanning: Lessons from Initiating Policy Dialogues on Emerging Issues.” <em>Science and Public Policy</em> 39 (2): 208–21. <a href="https://doi.org/10.1093/scipol/scs017">https://doi.org/10.1093/scipol/scs017</a>.</p>
+<p id="en-ref-atzeni2026">Atzeni, Michela, Giulia Cossu, Massimo Tusconi, et al. 2026. “International Expert Priorities for Promoting Recovery and Coercion-Free Practices in Psychosocial Disability: A Delphi Study.” <em>Alpha Psychiatry</em> 27 (2): 46500. <a href="https://doi.org/10.31083/ap46500">https://doi.org/10.31083/ap46500</a>.</p>
+<p id="en-ref-blomham2026">Blom-Ham, Wietske H. W., Niek Galenkamp, Lisa Adams Wolf, et al. 2026. “Defining the Concept of Mental Dysregulation in Patients Requiring Ambulance and Emergency Department Care; Results of an International Modified Delphi Study.” <em>BMC Emergency Medicine</em> 26: 347. <a href="https://doi.org/10.1186/s12873-026-01741-2">https://doi.org/10.1186/s12873-026-01741-2</a>.</p>
+<p id="en-ref-bolger2011">Bolger, Fergus, Andrew Stranieri, George Wright, and John Yearwood. 2011. “Does the Delphi Process Lead to Increased Accuracy in Group-Based Judgmental Forecasts or Does It Simply Induce Consensus amongst Judgmental Forecasters?” <em>Technological Forecasting and Social Change</em> 78 (9): 1671–80. <a href="https://doi.org/10.1016/j.techfore.2011.06.002">https://doi.org/10.1016/j.techfore.2011.06.002</a>.</p>
+<p id="en-ref-campbell2004">Campbell, S. M., T. Shield, A. Rogers, and L. Gask. 2004. “How Do Stakeholder Groups Vary in a Delphi Technique about Primary Mental Health Care and What Factors Influence Their Ratings?” <em>Quality and Safety in Health Care</em> 13 (6): 428–34. <a href="https://doi.org/10.1136/qshc.2003.007815">https://doi.org/10.1136/qshc.2003.007815</a>.</p>
+<p id="en-ref-dalkey1963">Dalkey, Norman, and Olaf Helmer. 1963. “An Experimental Application of the Delphi Method to the Use of Experts.” <em>Management Science</em> 9 (3): 458–67. <a href="http://www.jstor.org/stable/2627117">http://www.jstor.org/stable/2627117</a>.</p>
+<p id="en-ref-dator2018">Dator, Jim. 2018. “Emerging Issues Analysis: Because of Graham Molitor.” <em>World Futures Review</em> 10 (1): 5–10. <a href="https://doi.org/10.1177/1946756718754895">https://doi.org/10.1177/1946756718754895</a>.</p>
+<p id="en-ref-deloe2016">de Loë, Rob C., Natalya Melnychuk, Dan Murray, and Ryan Plummer. 2016. “Advancing the State of Policy Delphi Practice: A Systematic Review Evaluating Methodological Evolution, Innovation, and Opportunities.” <em>Technological Forecasting and Social Change</em> 104: 78–88. <a href="https://doi.org/10.1016/j.techfore.2015.12.009">https://doi.org/10.1016/j.techfore.2015.12.009</a>.</p>
+<p id="en-ref-drumm2022">Drumm, Sarah, Catriona Bradley, and Frank Moriarty. 2022. “‘More of an Art than a Science’? The Development, Design and Mechanics of the Delphi Technique.” <em>Research in Social and Administrative Pharmacy</em> 18 (1): 2230–36. <a href="https://doi.org/10.1016/j.sapharm.2021.06.027">https://doi.org/10.1016/j.sapharm.2021.06.027</a>.</p>
+<p id="en-ref-dujardin2021">Dujardin, Yannick. 2021. “Dialectical Waves of Change: Using Dialectics, Emerging Issue Analysis and the Futures Wheel to Develop a Tool for Applied Futures Research.” <em>World Futures Review</em> 13 (3–4): 176–94. <a href="https://doi.org/10.1177/19467567211027343">https://doi.org/10.1177/19467567211027343</a>.</p>
+<p id="en-ref-fish2020">Fish, Rebecca, Steven MacLennan, Bilal Alkhaffaf, and Paula R. Williamson. 2020. “‘Vicarious Thinking’ Was a Key Driver of Score Change in Delphi Surveys for COS Development and Is Facilitated by Feedback of Results.” <em>Journal of Clinical Epidemiology</em> 128: 118–29. <a href="https://doi.org/10.1016/j.jclinepi.2020.09.028">https://doi.org/10.1016/j.jclinepi.2020.09.028</a>.</p>
+<p id="en-ref-herbertread2022">Herbert-Read, James E., Ann Thornton, Diva J. Amon, et al. 2022. “A Global Horizon Scan of Issues Impacting Marine and Coastal Biodiversity Conservation.” <em>Nature Ecology &amp; Evolution</em> 6 (9): 1262–70. Accepted manuscript. <a href="https://doi.org/10.1038/s41559-022-01812-0">https://doi.org/10.1038/s41559-022-01812-0</a>.</p>
+<p id="en-ref-hiltunen2008">Hiltunen, Elina. 2008. “Good Sources of Weak Signals: A Global Study of Where Futurists Look for Weak Signals.” <em>Journal of Futures Studies</em> 12 (4): 21–44.</p>
+<p id="en-ref-hines2013">Hines, Andy, and Peter C. Bishop. 2013. “Framework Foresight: Exploring Futures the Houston Way.” <em>Futures</em> 51: 31–49. <a href="https://doi.org/10.1016/j.futures.2013.05.002">https://doi.org/10.1016/j.futures.2013.05.002</a>.</p>
+<p id="en-ref-hsu2007">Hsu, Chia-Chien, and Brian A. Sandford. 2007. “The Delphi Technique: Making Sense of Consensus.” <em>Practical Assessment, Research, and Evaluation</em> 12: 10. <a href="https://doi.org/10.7275/pdz9-th90">https://doi.org/10.7275/pdz9-th90</a>.</p>
+<p id="en-ref-kattirtzi2020">Kattirtzi, Michael, and Mark Winskel. 2020. “When Experts Disagree: Using the Policy Delphi Method to Analyse Divergent Expert Expectations and Preferences on UK Energy Futures.” <em>Technological Forecasting and Social Change</em> 153: 119924. Accepted manuscript. <a href="https://doi.org/10.1016/j.techfore.2020.119924">https://doi.org/10.1016/j.techfore.2020.119924</a>.</p>
+<p id="en-ref-krogh2024">Krogh, Andreas Hagedorn, and Peter Triantafillou. 2024. “Developing New Public Governance as a Public Management Reform Model.” <em>Public Management Review</em> 26 (10): 3040–56. <a href="https://doi.org/10.1080/14719037.2024.2313539">https://doi.org/10.1080/14719037.2024.2313539</a>.</p>
+<p id="en-ref-kuosa2010">Kuosa, Tuomo. 2010. “Futures Signals Sense-Making Framework (FSSF): A Start-Up Tool to Analyse and Categorise Weak Signals, Wild Cards, Drivers, Trends and Other Types of Information.” <em>Futures</em> 42 (1): 42–48. <a href="https://doi.org/10.1016/j.futures.2009.08.003">https://doi.org/10.1016/j.futures.2009.08.003</a>.</p>
+<p id="en-ref-makkonen2016">Makkonen, Marika, Teppo Hujala, and Jussi Uusivuori. 2016. “Policy Experts’ Propensity to Change Their Opinion along Delphi Rounds.” <em>Technological Forecasting and Social Change</em> 109: 61–68. <a href="https://doi.org/10.1016/j.techfore.2016.05.020">https://doi.org/10.1016/j.techfore.2016.05.020</a>.</p>
+<p id="en-ref-mazri2017">Mazri, Chabane. 2017. “(Re) Defining Emerging Risks.” <em>Risk Analysis</em> 37 (11): 2053–65. <a href="https://doi.org/10.1111/risa.12759">https://doi.org/10.1111/risa.12759</a>.</p>
+<p id="en-ref-molitor1977">Molitor, Graham T. T. 1977. “How to Anticipate Public-Policy Changes.” <em>S.A.M. Advanced Management Journal</em> 42 (Summer): 4–13.</p>
+<p id="en-ref-niederberger2024">Niederberger, Marlen, Julia Schifano, Stefanie Deckert, et al. 2024. “Delphi Studies in Social and Health Sciences—Recommendations for an Interdisciplinary Standardized Reporting (DELPHISTAR). Results of a Delphi Study.” <em>PLOS ONE</em> 19 (8): e0304651. <a href="https://doi.org/10.1371/journal.pone.0304651">https://doi.org/10.1371/journal.pone.0304651</a>.</p>
+<p id="en-ref-perlman2015">Perlman, Bruce J. 2015. “Emergency Management and the Management of Emergence.” <em>State and Local Government Review</em> 47 (1): 45–47. <a href="https://doi.org/10.1177/0160323X15575186">https://doi.org/10.1177/0160323X15575186</a>.</p>
+<p id="en-ref-phc2024">Policy Horizons Canada. 2024. “Module 3: Scanning.” <em>Foresight Training Manual</em>. <a href="https://horizons.service.canada.ca/en/our-work/learning-materials/foresight-training-manual-module-3-scanning/2/index.shtml">https://horizons.service.canada.ca/en/our-work/learning-materials/foresight-training-manual-module-3-scanning/2/index.shtml</a>.</p>
+<p id="en-ref-renn2015">Renn, Ortwin. 2015. “Stakeholder and Public Involvement in Risk Governance.” <em>International Journal of Disaster Risk Science</em> 6 (1): 8–20. <a href="https://doi.org/10.1007/s13753-015-0037-6">https://doi.org/10.1007/s13753-015-0037-6</a>.</p>
+<p id="en-ref-rosca2026">Rosca, Mariana, and Polat Goktas. 2026. “Digital Employment Pathways for Ukrainian Refugees in Romania: An Exploratory Study of Remote Job Offers.” <em>Humanities and Social Sciences Communications</em>, published online October 31. <a href="https://doi.org/10.1057/s41599-026-07997-0">https://doi.org/10.1057/s41599-026-07997-0</a>.</p>
+<p id="en-ref-scholten2008">Scholten, P. W. A., and F. K. M. van Nispen. 2008. “Building Bridges Across Frames? A Meta-Evaluation of Dutch Integration Policy.” <em>Journal of Public Policy</em> 28 (2): 181–205. <a href="https://doi.org/10.1017/S0143814X08000846">https://doi.org/10.1017/S0143814X08000846</a>.</p>
+<p id="en-ref-tatar2026">Tătar, Marius-Ioan. 2026. “How Disinformation Turns Protection into a Threat: The Securitisation of Solidarity with Ukrainian Refugees in Romania.” <em>Analele Universității din Oradea. Seria: Relații Internaționale și Studii Europene</em> XVIII (Supplement no. 2): 229–50. <a href="https://doi.org/10.58603/GCYD4154">https://doi.org/10.58603/GCYD4154</a>.</p>
+<p id="en-ref-teodorescu2025">Teodorescu, Daniel, Iustin Cornel Petre, and Kamer-Ainur Aivaz. 2025. “Labor Market Integration of Ukrainian Refugees in Romania.” <em>Social Sciences</em> 14 (10): 607. <a href="https://doi.org/10.3390/socsci14100607">https://doi.org/10.3390/socsci14100607</a>.</p>
+<p id="en-ref-turoff2002">Turoff, Murray. 2002. “The Policy Delphi.” In <em>The Delphi Method: Techniques and Applications</em>, edited by Harold A. Linstone and Murray Turoff, 80–96.</p>
+<p id="en-ref-unhcr2025">UNHCR. 2025. <em>Socio-Economic Insights Survey: Romania</em>. Final Report. December 2025. <a href="https://data.unhcr.org/en/documents/details/124673">https://data.unhcr.org/en/documents/details/124673</a>.</p>
+</div></section>
+</div>
+</main>
+<script>
+{
+const T=["proces","concepte","inputuri","metodologie","referinte"],$=k=>document.getElementById(k);
+const N={ro:["Procesul","Conceptele","Inputuri pentru Delphi","Metodologie&Interpretare","Referințe"],en:["Process","Concepts","Inputs for the Delphi","Methodology&Interpretation","References"]},A={ro:"Părțile paginii",en:"Parts of the page"};
+let L="ro",K="proces";
+const show=()=>{T.forEach((t,i)=>{const on=t===K,b=$("t-"+t);$(t).hidden=!on||L!=="ro";$("en-"+t).hidden=!on||L!=="en";b.textContent=N[L][i];b.setAttribute("aria-controls",(L==="en"?"en-":"")+t);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+["ro","en"].forEach(l=>{$("h-"+l).hidden=l!==L;$("l-"+l).setAttribute("aria-pressed",l===L)});document.querySelector(".tabs").setAttribute("aria-label",A[L]);document.documentElement.lang=L};
+const pick=(k,l=L)=>{K=k;L=l;show();try{history.replaceState(null,"","#"+(L==="en"?"en-":"")+K)}catch(e){}};
+T.forEach((t,i)=>{const b=$("t-"+t);b.onclick=()=>pick(t);b.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=T[(i+(e.key==="ArrowRight"?1:T.length-1))%T.length];pick(n);$("t-"+n).focus()}}});
+["ro","en"].forEach(l=>$("l-"+l).onclick=()=>pick(K,l));
+const go=()=>{const h=location.hash.slice(1),e=h.startsWith("en-"),k=e?h.slice(3):h;const x=T.includes(k)?null:document.getElementById(h);K=x?T.find(i=>x.closest("#"+(e?"en-":"")+i))||"proces":T.includes(k)?k:"proces";L=e?"en":"ro";show();if(x)x.scrollIntoView()};addEventListener("hashchange",go);go();
+const steps=[
+["Încadrarea situațiilor ca semnale slabe sau tendințe","","Caută situații în recenzie și în mapping. Le încadrează, după definițiile din tabul Inputuri pentru Delphi, ca semnale slabe sau ca tendințe și le notează separat. Scrie pentru fiecare ce dovezi există și dacă sunt adunate pe mai mulți ani.","Nu participă încă.","Lista semnalelor slabe și lista tendințelor, cu sursele și dovezile lor."],
+["Chestionarul","","Alege semnalele slabe și tendințele care intră în chestionar, după condițiile din tabul Inputuri pentru Delphi. Formulează afirmații din ele, testează chestionarul și invită participanții.","Primesc invitația și regulile de confidențialitate.","Chestionarul online și panelul confirmat."],
+["Runda 1","Online: ce cunosc participanții","Trimite afirmațiile, fără dovezi, și îi ajută pe cei care au nevoie de traducere sau de explicații.","Spun despre fiecare afirmație dacă, din ce știu ei, situația există (da, nu sau nu știu) și ce argumente au. La sfârșit, adaugă situații pe care le-au văzut în ultimul an și care nu sunt printre afirmații. Spun unde le-au văzut și pe cine privesc.","Cine răspunde da, nu sau nu știu la fiecare afirmație, pe total și pe medii, și situațiile adăugate."],
+["Prelucrarea răspunsurilor","","Formulează afirmații din situațiile adăugate. Pregătește dovezile și argumentele, fără nume.","Pot semnala că o situație adăugată de ei s-a pierdut sau a fost schimbată la formulare.","Chestionarul rundei a doua."],
+["Runda 2","Online: ce răspund după ce văd dovezile","Trimite din nou afirmațiile, cu dovezile și cu argumentele din runda 1, și afirmațiile noi.","Răspund din nou la afirmațiile din runda 1 și spun ce argumente au. Răspund pentru prima dată la afirmațiile noi.","Cine este de acord și cine nu este de acord că situația există, după ce a văzut dovezile."],
+["Rezultatele","","Pornind de la runda 1, încadrează situațiile drept problematici emergente sau tendințe. Când dovezile nu ajung, sunt două cazuri. Dacă participanții din cel puțin un mediu sunt de acord că situația există, echipa numește cazul evidence gap (lacună de dovezi): situația este cunoscută, dar dovezile lipsesc. Altfel, situația rămâne încadrată ca semnal slab. Pentru situațiile încadrate de la început ca tendințe, arată cine este de acord că ele există. Hotărăște, după runda 2, ce recomandă. Scrie raportul.","Primesc rezultatele și află cum au fost folosite răspunsurile lor.","Lista problematicilor, pe categorii, cu dezacordurile și recomandările. Problematicile pornite de la situațiile adăugate de participanți apar separat."]];
+const stepsEn=[
+["Classifying situations as weak signals or trends","","Looks for situations in the review and in the mapping. Classifies them, following the definitions in the Inputs for the Delphi tab, as weak signals or as trends and records them separately. Notes for each one what evidence exists and whether it covers several years.","Not involved yet.","The list of weak signals and the list of trends, with their sources and evidence."],
+["Questionnaire","","Selects the weak signals and the trends that go into the questionnaire, by the conditions in the Inputs for the Delphi tab. Writes statements based on them, tests the questionnaire and invites the participants.","Receive the invitation and the confidentiality rules.","The online questionnaire and the confirmed panel."],
+["Round 1","Online: what participants know","Sends the statements, without the evidence, and helps those who need translation or explanations.","Say for each statement whether, as far as they know, the situation exists (yes, no or I don’t know) and what arguments they have. At the end, they add situations they have seen in the last year that are not among the statements. They say where they saw them and whom they concern.","Who answers yes, no or I don’t know to each statement, overall and by group, and the situations added."],
+["Processing the responses","","Writes statements based on the added situations. Prepares the evidence and the arguments, without names.","Can point out that a situation they added was lost or changed in the wording.","The second-round questionnaire."],
+["Round 2","Online: how they respond after seeing the evidence","Sends the statements again, with the evidence and the arguments from round 1, and the new statements.","Respond again to the statements from round 1 and say what arguments they have. Respond for the first time to the new statements.","Who agrees and who does not agree that the situation exists, after seeing the evidence."],
+["Results","","Starting from round 1, classifies the situations as emerging issues or trends. When the evidence is not enough, there are two cases. If participants from at least one group agree that the situation exists, the team calls the case an evidence gap: the situation is known, but the evidence is missing. Otherwise, the situation remains classified as a weak signal. For the situations classified as trends from the start, shows who agrees that they exist. Decides, based on round 2, what to recommend. Writes the report.","Receive the results and learn how their responses were used.","The list of issues, by category, with the disagreements and the recommendations. The issues that start from situations added by participants are shown separately."]];
+const road=(id,s,h)=>$(id).innerHTML=s.map(s=>`<li class="${/^(Runda|Round)/.test(s[0])?"run":""}"><div><h3>${s[0]}</h3>${s[1]?`<small>${s[1]}</small>`:""}</div><div><b>${h[0]}</b>${s[2]}</div><div><b>${h[1]}</b>${s[3]}</div><div><b>${h[2]}</b>${s[4]}</div></li>`).join("");
+road("road",steps,["Echipa","Participanții","Ce rezultă"]);road("en-road",stepsEn,["Team","Participants","Output"]);
+const d=[
+[["Focusul: problematici emergente, tendințe sau amândouă","Problematicile emergente sunt mai polemice decât tendințele și pot fi mai antrenante. Decizia nu este luată."],
+["Orizontul de timp","Nu este hotărât cât de departe în viitor se uită studiul. De el depinde una dintre condițiile după care alegem semnalele slabe: schimbarea să se producă în intervalul studiului (tabul Inputuri pentru Delphi)."],
+["Calendarul","Nu avem încă un termen pentru rezultate. După ce este fixat, calculăm datele etapelor pornind de la el, înapoi."]],
+[["Câte persoane din fiecare mediu","Nu este hotărât. Unii participanți renunță între runde. În studiul DELPHISTAR au răspuns 91 la prima rundă și 69 la a doua (Niederberger et al. 2024, 10)."],
+["Limbile","Româna, engleza și ucraineana par necesare pentru participanții din cele patru medii. De limbi depinde munca de traducere între runde."]],
+[],
+[],
+[],
+[]];
+const dEn=[
+[["The focus: emerging issues, trends or both","Emerging issues are more polemic than trends and may be more engaging. The decision has not been made."],
+["Time horizon","It has not been decided how far into the future the study looks. The “timely” condition for weak signals depends on it (the Inputs for the Delphi tab)."],
+["Timeline","We do not yet have a deadline for the results. Once it is set, the stages are scheduled backwards from it."]],
+[["How many people from each group","Not decided yet. Some participants drop out between rounds. In the DELPHISTAR study, 91 responded in the first round and 69 in the second (Niederberger et al. 2024, 10)."],
+["Languages","Romanian, English and Ukrainian seem necessary for the participants from the four groups. The amount of translation between rounds depends on the languages chosen."]],
+[],
+[],
+[],
+[]];
+[["dec",d,steps,"Înainte de etapa","Nicio decizie notată încă."],["en-dec",dEn,stepsEn,"Before stage","No decision listed yet."]].forEach(([id,q,st,w,none])=>$(id).innerHTML=q.map((a,i)=>`<h3 class="et">${w} ${i+1}: ${st[i][0]}</h3>`+(a.length?`<div class="dec">${a.map(([t,x])=>`<div><h4>${t}</h4><p>${x}</p></div>`).join("")}</div>`:`<p>${none}</p>`)).join(""));
+}
+</script>
+</body>
+</html>
